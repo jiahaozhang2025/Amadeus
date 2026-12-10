@@ -500,3 +500,40 @@ def test_selecting_model_retires_only_that_surfaces_video_mount(tmp_path, valid)
     assert result['backend'] == 'live2d'
     assert not any(key.startswith('/frame-video/') for key in server._static_files)
     assert server._static_files['/other-owner/asset'] == entry.resolve()
+
+
+# Local patch (2026-12-08): the puppet's gesture-clip mode is a setting with two
+# kept approaches (continuous = reverse play, the default; cut = original
+# appear/disappear) or off.
+@pytest.mark.parametrize("value, expected", [
+    (None, "continuous"), ("1", "continuous"), ("continuous", "continuous"), ("cut", "cut"),
+    ("off", False), ("0", False), ("bogus", False)])
+def test_puppet_gesture_mode_setting(tmp_path, monkeypatch, value, expected):
+    store, _, _, _ = configured_store(tmp_path)
+    edited = store.config
+    edited["backend"] = "sprite"
+    store.save(edited)
+    puppet = tmp_path / "assets/puppet/kurisu"
+    (puppet / "gestures").mkdir(parents=True)
+    (puppet / "puppet.json").write_text("{}", encoding="utf-8")
+    (puppet / "gestures/gestures.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("AMADEUS_CHARACTER_RENDERER", "puppet")
+    if value is None:
+        monkeypatch.delenv("AMADEUS_PUPPET_GESTURES", raising=False)
+    else:
+        monkeypatch.setenv("AMADEUS_PUPPET_GESTURES", value)
+    result = store.runtime_config("render")
+    assert result["character_renderer"] == "puppet"
+    assert result["puppet_gestures"] == expected
+
+
+def test_puppet_gestures_off_without_exported_frames(tmp_path, monkeypatch):
+    store, _, _, _ = configured_store(tmp_path)
+    edited = store.config
+    edited["backend"] = "sprite"
+    store.save(edited)
+    (tmp_path / "assets/puppet/kurisu").mkdir(parents=True)
+    (tmp_path / "assets/puppet/kurisu/puppet.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("AMADEUS_CHARACTER_RENDERER", "puppet")
+    monkeypatch.setenv("AMADEUS_PUPPET_GESTURES", "continuous")
+    assert store.runtime_config("render")["puppet_gestures"] is False

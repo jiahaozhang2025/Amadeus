@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puppet Gesture Handoff</title>
+<!-- Local patch demo (2026-12-03): puppet -> gesture clip -> clip reversed -> puppet.
+     Frames: tools/local/build_puppet_gestures.py -> assets/puppet/kurisu/gestures/. -->
+<style>
+  :root { --bg: #0b0907; --panel: #14100b; --text: #f2eee6; --muted: #bdb09a; --gold: #d9a93a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 Arial, "Microsoft YaHei", sans-serif; }
+  header { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: var(--panel); border-top: 2px solid var(--gold); }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  button, select { background: #1c160f; color: var(--text); border: 1px solid rgba(217,169,58,.35); border-radius: 0; padding: 6px 10px; cursor: pointer; font: inherit; }
+  button.on { border-color: var(--gold); color: var(--gold); }
+  button:disabled { opacity: .45; cursor: default; }
+  label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  main { display: flex; justify-content: center; height: calc(100vh - 100px); padding: 8px; }
+  #stage { position: relative; height: 100%; aspect-ratio: 764 / 1028; max-width: 100%; background: #15110c; }
+  #stage canvas { width: 100%; height: 100%; display: block; }
+  #status { padding: 6px 16px; color: var(--muted); font: 13px Consolas, monospace; background: var(--panel); }
+  #status b { color: var(--gold); font-weight: normal; }
+  #who { position: absolute; top: 8px; left: 10px; font: 12px Consolas, monospace; padding: 2px 6px; background: #000a; display: none; }
+  #stage.tag #who { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Puppet ↔ gesture handoff</h1>
+  <span id="gestures"></span>
+  <button id="back" disabled>Back to puppet</button>
+  <label>Return by <select id="mode">
+    <option value="reverse">Reverse the clip</option>
+    <option value="fade">Crossfade (0.3 s)</option>
+    <option value="cut">Hard cut (what the app does now)</option>
+  </select></label>
+  <label><input id="auto" type="checkbox" checked> Return after 4 s</label>
+  <button id="talk">Talk test</button>
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select></label>
+  <label><input id="blend" type="checkbox" checked> Blend joins (0.12 s)</label>
+  <label><input id="tag" type="checkbox"> Show who draws</label>
+</header>
+<div id="status">Loading…</div>
+<main><div id="stage"><span id="who"></span></div></main>
+<script src="vendor/pixi.min.js"></script>
+<script src="puppet/kurisu_puppet.js"></script>
+<script>
+(async function () {
+  const ASSETS = "../../assets/puppet/kurisu/";
+  const G = await (await fetch(ASSETS + "gestures/gestures.json", { cache: "no-store" })).json();
+  const stage = document.getElementById("stage");
+  const statusEl = document.getElementById("status");
+  const who = document.getElementById("who");
+  const app = new PIXI.Application({ width: 764, height: 1028, backgroundAlpha: 0, antialias: true });
+  stage.appendChild(app.view);
+  const puppet = await new KurisuPuppet(PIXI).load(ASSETS);
+  app.stage.addChild(puppet.view);
+
+  // The clip layer: one canvas texture, redrawn when the clip frame changes.
+  const clipCanvas = document.createElement("canvas");
+  clipCanvas.width = 764; clipCanvas.height = 1028;
+  const clipCtx = clipCanvas.getContext("2d");
+  const clipTexture = PIXI.Texture.from(clipCanvas);
+  const clipSprite = new PIXI.Sprite(clipTexture);
+  clipSprite.visible = false;
+  app.stage.addChild(clipSprite);
+
+  // Compressed frames are fetched once; only the current gesture is kept decoded
+  // (about 3 MB per frame), so switching gestures frees the previous one.
+  const blobs = {}, images = {};
+  function fetchClip(name) {
+    if (!blobs[name]) {
+      blobs[name] = Promise.all(Array.from({ length: G.clips[name].files }, (_, i) =>
+        fetch(ASSETS + "gestures/" + name + "/" + String(i).padStart(3, "0") + ".webp").then(r => r.blob())));
+    }
+    return blobs[name];
+  }
+  function loadClip(name) {
+    if (!images[name]) images[name] = fetchClip(name).then(list => Promise.all(list.map(b => createImageBitmap(b))));
+    return images[name];
+  }
+  async function releaseOthers(keep) {
+    for (const name of Object.keys(images)) {
+      if (keep.includes(name)) continue;
+      const list = await images[name]; delete images[name];
+      list.forEach(bitmap => bitmap.close());
+    }
+  }
+  let drawn = "";
+  function drawClipFrame(clip, frames, position) {
+    const key = clip + ":" + position;
+    if (key === drawn) return;
+    drawn = key;
+    clipCtx.clearRect(0, 0, 764, 1028);
+    clipCtx.drawImage(frames[G.clips[clip].seq[position]], 0, 0);
+    clipTexture.update();
+  }
+
+  // Synthetic speech, as in puppet_demo.html.
+  let talkUntil = 0, syllable = { end: 0, level: 0 };
+  function speechLevel(now) {
+    if (now > talkUntil) return 0;
+    if (now > syllable.end) {
+      const pause = Math.random() < 0.15;
+      syllable = { end: now + (pause ? 260 + Math.random() * 240 : 170 + Math.random() * 110),
+        level: pause ? 0 : 0.25 + Math.random() * 0.75, start: now };
+    }
+    const k = (now - syllable.start) / (syllable.end - syllable.start);
+    return syllable.level * Math.sin(Math.PI * Math.min(1, Math.max(0, k)));
+  }
+
+  // States: puppet -> settle -> entry -> loop -> (exitWait) -> reverse | fade | cut -> wake -> puppet
+  const S = { state: "puppet", gesture: null, frames: {}, pos: 0, clock: 0, held: 0, fade: 0, motion: 1, wantBack: false };
+  const ui = {
+    gestures: document.getElementById("gestures"), back: document.getElementById("back"),
+    mode: document.getElementById("mode"), auto: document.getElementById("auto"),
+    speed: document.getElementById("speed"), blend: document.getElementById("blend"), talk: document.getElementById("talk"), tag: document.getElementById("tag"),
+  };
+  for (const [name, g] of Object.entries(G.gestures)) {
+    const b = document.createElement("button");
+    b.textContent = g.label; b.dataset.gesture = name;
+    b.onclick = () => startGesture(name);
+    ui.gestures.appendChild(b); ui.gestures.append(" ");
+  }
+
+  async function startGesture(name) {
+    if (S.state !== "puppet") return;
+    const g = G.gestures[name];
+    S.gesture = name; S.state = "loading";
+    await releaseOthers([g.entry, g.loop]);
+    S.frames = {};
+    S.frames[g.entry] = await loadClip(g.entry);
+    S.frames[g.loop] = await loadClip(g.loop);
+    S.state = "settle"; S.clock = 0; S.wantBack = false;
+  }
+  function goBack() { if (S.state === "entry" || S.state === "loop") S.wantBack = true; }
+
+  // Rest pose: no sway, eyes open, mouth shut, neutral face -> the puppet equals the clip's first frame.
+  function puppetAtRest() {
+    return S.motion < 0.01 && puppet._mouth < 0.03 && puppet._blink.phase < 0 && puppet._smile < 0.02
+      && Object.values(puppet._faceWeights).every(w => w < 0.02);
+  }
+  function show(clip) {
+    puppet.view.visible = !clip; clipSprite.visible = !!clip; clipSprite.alpha = 1; puppet.view.alpha = 1;
+    who.textContent = clip ? "clip: " + clip : "puppet";
+  }
+
+  // Short blend at a join: both layers show the same rest pose, so only the
+  // faint outline difference between the puppet art and the clip frame fades.
+  function seam(into) {
+    if (!ui.blend.checked) return false;
+    puppet.view.visible = true; puppet.view.alpha = 1; clipSprite.visible = true;
+    clipSprite.alpha = into ? 0 : 1;
+    S.blend = { in: into, t: 0 };
+    who.textContent = "blend";
+    return true;
+  }
+
+  let last = performance.now();
+  app.ticker.add(tick);
+  window.demo = { S, puppet, app, step(ms) { last -= ms; tick(); app.render(); } };
+  function tick() {
+    const now = performance.now(), speed = Number(ui.speed.value);
+    const dt = Math.min(0.1, (now - last) / 1000) * speed; last = now;
+    const talking = now < talkUntil;
+    const g = S.gesture && G.gestures[S.gesture];
+
+    // Puppet inputs. Sway eases out before a clip and back in after it.
+    const inPuppet = S.state === "puppet" || S.state === "loading" || S.state === "wake";
+    const motionTarget = S.state === "puppet" || S.state === "loading" || S.state === "wake" ? 1 : 0;
+    S.motion += (motionTarget - S.motion) * Math.min(1, (motionTarget ? 2.5 : 9) * dt);
+    if (S.motion < 0.004) S.motion = 0;
+    puppet.motion = S.motion;
+    puppet.speaking = inPuppet && talking;
+    puppet.mouthTarget = puppet.speaking ? speechLevel(now) : 0;
+    if (!inPuppet) { puppet.setIntent("normal"); puppet._blink.next = Math.max(puppet._blink.next, 1.2); }
+    puppet.update(dt);
+
+    if (S.blend) {
+      S.blend.t = Math.min(1, S.blend.t + dt / 0.12);
+      clipSprite.alpha = S.blend.in ? S.blend.t : 1 - S.blend.t;
+      if (S.blend.t >= 1) { if (S.blend.in) puppet.view.visible = false; else show(null); S.blend = null; }
+    }
+
+    if (S.state === "settle") {
+      S.clock += dt;
+      if (puppetAtRest() || S.clock > 0.6) { S.state = "entry"; S.pos = 0; S.clock = 0; drawClipFrame(g.entry, S.frames[g.entry], 0); show(g.entry); seam(true); }
+    } else if (S.state === "entry") {
+      S.clock += dt * 1000;
+      const c = G.clips[g.entry];
+      while (S.clock >= c.frameMs && S.state === "entry") {
+        S.clock -= c.frameMs; S.pos++;
+        if (S.pos >= c.seq.length) { S.state = "loop"; S.pos = 0; S.held = 0; }
+      }
+      if (S.state === "entry") drawClipFrame(g.entry, S.frames[g.entry], S.pos);
+      else { drawClipFrame(g.loop, S.frames[g.loop], 0); show(g.loop); }
+    } else if (S.state === "loop") {
+      const c = G.clips[g.loop];
+      S.clock += dt * 1000; S.held += dt;
+      while (S.clock >= c.frameMs) { S.clock -= c.frameMs; S.pos = (S.pos + 1) % c.seq.length; }
+      drawClipFrame(g.loop, S.frames[g.loop], S.pos);
+      if (ui.auto.checked && S.held > 4 && !talking) S.wantBack = true;
+      if (S.wantBack) {
+        const mode = ui.mode.value;
+        if (mode === "cut") { S.state = "wake"; show(null); }
+        else if (mode === "fade") { S.state = "fade"; S.fade = 0; puppet.view.visible = true; puppet.view.alpha = 0; who.textContent = "crossfade"; }
+        else {
+          // Reverse from a loop frame that matches the entry clip's end (lowest score + margin).
+          const scores = g.exitScores, best = Math.min(...scores);
+          if (scores[S.pos] <= best + 1.0) { S.state = "reverse"; S.pos = G.clips[g.entry].seq.length - 1; S.clock = 0; show(g.entry); drawClipFrame(g.entry, S.frames[g.entry], S.pos); }
+        }
+      }
+    } else if (S.state === "reverse") {
+      const c = G.clips[g.entry];
+      S.clock += dt * 1000;
+      while (S.clock >= c.frameMs && S.state === "reverse") {
+        S.clock -= c.frameMs; S.pos--;
+        if (S.pos < 0) { S.state = "wake"; S.pos = 0; if (!seam(false)) show(null); }
+      }
+      if (S.state === "reverse") drawClipFrame(g.entry, S.frames[g.entry], S.pos);
+    } else if (S.state === "fade") {
+      S.fade += dt / 0.3;
+      clipSprite.alpha = Math.max(0, 1 - S.fade); puppet.view.alpha = Math.min(1, S.fade);
+      if (S.fade >= 1) { S.state = "wake"; show(null); }
+    } else if (S.state === "wake") {
+      if (S.motion > 0.97 && !S.blend) { S.state = "puppet"; S.gesture = null; }
+    }
+
+    const busy = S.state !== "puppet";
+    for (const b of ui.gestures.querySelectorAll("button")) { b.disabled = busy; b.classList.toggle("on", b.dataset.gesture === S.gesture); }
+    ui.back.disabled = !(S.state === "entry" || S.state === "loop") || S.wantBack;
+    ui.talk.classList.toggle("on", talking);
+    statusEl.innerHTML = "<b>" + S.state + "</b>" + (g ? " · " + g.label : "")
+      + (S.state === "entry" || S.state === "reverse" ? " · " + g.entry + " " + S.pos : "")
+      + (S.state === "loop" ? " · " + g.loop + " " + S.pos + (S.wantBack ? " · waiting for a matching frame" : "") : "")
+      + " · sway " + S.motion.toFixed(2);
+  }
+
+  ui.back.onclick = goBack;
+  ui.talk.onclick = () => { talkUntil = performance.now() + 6000; };
+  ui.tag.onchange = () => stage.classList.toggle("tag", ui.tag.checked);
+  show(null);
+  // Fetch everything up front; decode the first gesture so the first click starts at once.
+  Object.keys(G.clips).forEach(fetchClip);
+  loadClip(G.gestures.thinking.entry); loadClip(G.gestures.thinking.loop);
+})().catch(error => { document.body.insertAdjacentHTML("beforeend", "<pre style='color:#f88;padding:16px'>" + error.stack + "</pre>"); console.error(error); });
+</script>
+</body>
+</html>

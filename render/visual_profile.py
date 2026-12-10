@@ -381,6 +381,15 @@ class VisualProfileStore:
                 if os.environ.get("AMADEUS_CHARACTER_RENDERER", "").strip().lower() == "puppet" and (
                         self.project_root / "assets/puppet/kurisu/puppet.json").is_file():
                     result["character_renderer"] = "puppet"
+                    # Local patch (2026-12-06, modes 2026-12-08): gesture clips the puppet hands
+                    # off to (tools/local/build_puppet_gestures.py). AMADEUS_PUPPET_GESTURES =
+                    # continuous (default: morph in, entry clip, played in reverse to come back)
+                    # | cut (clip appears, puppet reappears) | off. Value: the mode, or False.
+                    mode = os.environ.get("AMADEUS_PUPPET_GESTURES", "continuous").strip().lower()
+                    mode = {"1": "continuous", "true": "continuous", "on": "continuous", "": "continuous"}.get(mode, mode)
+                    result["puppet_gestures"] = (
+                        mode if mode in {"cut", "continuous"}
+                        and (self.project_root / "assets/puppet/kurisu/gestures/gestures.json").is_file() else False)
                 if asset_server is not None:
                     asset_server.mount_files("/visual-model", {})
                     asset_server.mount_files("/visual-core", {})

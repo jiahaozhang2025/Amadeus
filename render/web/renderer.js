@@ -1765,6 +1765,7 @@
       this._puppetContainer = new PIXI.Container();
       this._puppetGraph = null;
       this._puppetFrameSource = null;
+      this._gestures = null;  // puppet/puppet_gestures.js: gesture clips the puppet hands off to
       this._currentIntent = null;
       this._speaking = false;
       this._mouth = 0;
@@ -1821,7 +1822,7 @@
     // ---- Public API ----
 
     setEmotion(emotion) {
-      if (this._puppetActive()) this._puppet?.setIntent(emotion);
+      if (this._puppetActive()) this._puppetIntent(emotion);
       else if (this._mode === "sprite") this._sprite.setEmotion(emotion);
       else this._modelAdapter?.applyIntent(emotion);
     }
@@ -2027,14 +2028,14 @@
       // backend. Current semantic truth is replayed after the new config.
       if (options.backend && options.backend !== this._mode) return;
       this._currentIntent = { ...options, label };
-      if (this._puppetActive()) this._puppet?.setIntent(label + " " + (options.semantic_label || ""));  // resolved clip label first
+      if (this._puppetActive()) this._puppetIntent(label + " " + (options.semantic_label || ""));  // resolved clip label first
       else if (this._mode === "sprite") this._spriteforgeRuntime.trigger(label, options);
       else this._modelAdapter?.applyIntent(options.semantic_label || label);
     }
 
     releaseCharacter(options = {}) {
       this._currentIntent = null;
-      if (this._puppetActive()) this._puppet?.setIntent("normal");
+      if (this._puppetActive()) this._puppetIntent("normal");
       else if (this._mode === "sprite") this._spriteforgeRuntime.release(options);
       else this._modelAdapter?.release();
     }
@@ -2096,6 +2097,13 @@
       return this._mode === "sprite" && this._puppetUsable();
     }
 
+    // Intent text for the puppet; with gestures on, the gesture module decides
+    // when the puppet shows it (a face waits until a gesture clip has handed back).
+    _puppetIntent(text) {
+      if (this._gestures) this._gestures.setIntent(text);
+      else this._puppet?.setIntent(text);
+    }
+
     _ensurePuppet() {
       if (this._puppetState !== "pending") return;
       this._puppetState = "loading";
@@ -2106,9 +2114,26 @@
         this._puppetState = "ready";
         puppet.speaking = this._speaking;
         puppet.mouthTarget = this._mouth;
-        puppet.setIntent(this._currentIntent ? this._currentIntent.label + " " + (this._currentIntent.semantic_label || "") : "normal");
+        const intent = () => this._currentIntent ? this._currentIntent.label + " " + (this._currentIntent.semantic_label || "") : "normal";
+        puppet.setIntent(intent());
+        if (this._characterConfig?.puppet_gestures && window.PuppetGestures) {
+          const gestures = new window.PuppetGestures(PIXI, puppet, this._puppetContainer,
+            { mode: this._characterConfig.puppet_gestures });
+          gestures.setIntent(intent());
+          gestures.load(base).then(() => {
+            this._gestures = gestures;
+            gestures.setIntent(intent());
+            console.log("[Puppet] gestures ready");
+          }).catch(error => {
+            console.warn("[Puppet] gestures unavailable:", error);
+            gestures.sprite.destroy();
+          });
+        }
         app.ticker.add(() => {
-          if (this._puppetContainer.worldVisible && !document.hidden) puppet.update(app.ticker.deltaMS / 1000);
+          if (!this._puppetContainer.worldVisible || document.hidden) return;
+          const dt = app.ticker.deltaMS / 1000;
+          this._gestures?.update(dt, this._speaking, this._mouth);
+          puppet.update(dt);
         });
         this._layoutPuppet();
         console.log("[Puppet] ready");

@@ -113,6 +113,7 @@
       this._springRY = new Spring(30, 4);
       this._nod = new Spring(60, 9);
       this._energy = 0;
+      this._layers = [];
     }
 
     async load(basePath) {
@@ -152,6 +153,24 @@
       this.view = new PIXI.Mesh(geometry, shader);
       this.width = W; this.height = H;
       return this;
+    }
+
+    /**
+     * Another picture (same canvas size) drawn with this puppet's body motion:
+     * breath, head drift and hair sway, without the face patches. Used for
+     * gesture clips so she keeps breathing while a clip plays.
+     */
+    makeLayer(texture) {
+      const u = { ...this.uniforms, uBase: texture,
+        uFaceLayers: new Float32Array(4), uEyeLayers: new Float32Array(4), uMouthLayers: new Float32Array(4) };
+      this._layers.push(u);
+      return new this.PIXI.Mesh(this.view.geometry, this.PIXI.Shader.from(VERTEX, FRAGMENT, u));
+    }
+
+    /** Momentum carried in from a drawn movement: hair keeps swinging (px/s), head settles (px/s). */
+    kick(hairVelocity, nodVelocity = 0) {
+      this._springL.v += hairVelocity; this._springR.v += hairVelocity * 0.85;
+      this._nod.v += nodVelocity;
     }
 
     /** Map an app expression label (clip label or semantic intent) to the drawn states. */
@@ -263,6 +282,8 @@
       u.uMouthLayers.set(this._mouthLayers(this._mouth));
       u.uFaceLayers.set(this._faceLayers(dt));
       u.uShowWeights = this.showWeights ? 1 : 0;
+      // Layers share the motion arrays; copy the scalar ones.
+      for (const layer of this._layers) { layer.uHeadAngle = u.uHeadAngle; layer.uBreath = u.uBreath; }
     }
   }
 
