@@ -152,3 +152,12 @@ tools/debug_mouth/*.png
 
 # Local caption theme: backups made on first run (git has the originals)
 tools/local/caption_theme_originals/
+
+# ── Local fork ───────────────────────────────────────────────
+# Puppet/gesture frames are derived from the SpriteForge character art, which
+# stays local like assets/spriteforge; rebuild with tools/local/build_puppet*.py.
+# caption_frame.png is a copy of assets/images/subtitle_frame_big.png (also local).
+assets/puppet/
+# Stray folder some Windows tools create when %SystemDrive% is unset.
+/%SystemDrive%/
+electron/src/renderer/styles/caption_frame.png
