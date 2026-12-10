@@ -503,10 +503,10 @@ def test_selecting_model_retires_only_that_surfaces_video_mount(tmp_path, valid)
 
 
 # Local patch (2026-12-08): the puppet's gesture-clip mode is a setting with two
-# kept approaches (continuous = reverse play, the default; cut = original
-# appear/disappear) or off.
+# kept approaches (continuous = reverse play, the default; instant = scanline
+# swap; cut = original appear/disappear) or off.
 @pytest.mark.parametrize("value, expected", [
-    (None, "continuous"), ("1", "continuous"), ("continuous", "continuous"), ("cut", "cut"),
+    (None, "continuous"), ("1", "continuous"), ("continuous", "continuous"), ("cut", "cut"), ("instant", "instant"),
     ("off", False), ("0", False), ("bogus", False)])
 def test_puppet_gesture_mode_setting(tmp_path, monkeypatch, value, expected):
     store, _, _, _ = configured_store(tmp_path)

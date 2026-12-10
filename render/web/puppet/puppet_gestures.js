@@ -2,10 +2,12 @@
 //
 // The puppet draws one body pose. For poses it cannot draw (hand to chin, arms
 // crossed, looking aside in the wind) this plays the SpriteForge clip. Modes
-// (2026-12-08; continuous is the default):
+// (2026-12-08, the user keeps all three; continuous is the default):
 //   "cut"        - the original design: the entry clip plays forward over the
 //                  puppet, the gesture loops, and when it ends the puppet simply
 //                  reappears.
+//   "instant"    - no movement between poses: a 0.9 s scanline reveal (drawn in
+//                  the puppet shader) swaps the puppet and the gesture loop, both ways.
 //   "continuous" - in development: puppet -> morph bridge -> entry clip -> loop
 //                  -> entry clip reversed -> bridge back -> puppet, with her hair
 //                  carrying on after the turn back.
@@ -17,6 +19,7 @@
   "use strict";
 
   const LOOKAHEAD = 14;        // decoded frames kept ahead of the playhead (~3 MB each)
+  const FADE_S = 0.9;          // instant mode: length of the scanline reveal between puppet and pose
   const URGENT_SPEED = 1.5;    // reverse speed when speech interrupts an idle glance
   // Momentum after the reversed entry clip hands back (the drawn return stops dead): hair px/s, head px/s.
   const FOLLOW_THROUGH = { aside: [55, 0], thinking: [0, 10], serious: [10, 8] };
@@ -32,13 +35,13 @@
       this.ctx = this.canvas.getContext("2d");
       this.texture = PIXI.Texture.from(this.canvas);
       this.texture.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;  // drawn smaller than the art, like the puppet
-      this.mode = options.mode === "cut" ? "cut" : "continuous";
+      this.mode = ["cut", "instant"].includes(options.mode) ? options.mode : "continuous";
       this.sprite = puppet.makeLayer(this.texture);
       this.sprite.visible = false;
       parent.addChild(this.sprite);
       this.data = null;
       this.idleGestures = true;
-      // puppet | settle | bridge | entry | loop | reverse | unbridge (bridges: continuous only)
+      // puppet | settle | fade (instant only) | bridge | entry | loop | reverse | unbridge (continuous only)
       this.state = "puppet";
       this.gesture = null;
       this.want = null;          // gesture the app asks for (null = none)
@@ -124,6 +127,7 @@
       } else if (this.want !== this.gesture) this._wantBack = true;
 
       if (this._wantBack && this.mode === "cut") { this._finish(); return; }  // the puppet simply reappears
+      if (this.mode === "instant") { this._instant(g, dt, speaking); this._prefetch(g); return; }
 
       if (this.state === "settle") {
         this._clock += dt;
@@ -172,12 +176,42 @@
       this._prefetch(g);
     }
 
+    // Instant mode: settle -> reveal the pose -> loop -> reveal the puppet -> puppet.
+    _instant(g, dt, speaking) {
+      if (this.state === "settle") {
+        if (this._wantBack) { this._finish(); return; }
+        if (!this._ready(g.loop, 0)) return;
+        this.state = "fade"; this._fade = { t: 0, dir: 1 }; this._pos = 0; this._clock = 0;
+        this._draw(g.loop, 0);
+      }
+      if (this.state === "loop" && this._wantBack) { this.state = "fade"; this._fade = { t: 1, dir: -1 }; }
+      this._loop(g, dt, speaking);
+      if (this.state !== "fade") return;
+      const f = this._fade;
+      if (this._wantBack) f.dir = -1;
+      f.t = Math.min(1, Math.max(0, f.t + f.dir * dt / FADE_S));
+      this.puppet.view.visible = this.sprite.visible = true;
+      this._reveal(f.t);  // linear: the pattern itself spreads the change over the whole fade
+      if (f.t >= 1 || f.t <= 0) {
+        this._reveal(null);
+        if (f.t >= 1) { this.state = "loop"; this._show(true); } else this._finish();
+      }
+    }
+
+    // Both layers draw the same pattern: the pose where it has arrived, the puppet everywhere else.
+    _reveal(progress) {
+      for (const [u, invert] of [[this.puppet.uniforms, 1], [this.sprite.shader.uniforms, 0]]) {
+        u.uRevealing = progress === null ? 0 : 1; u.uReveal = progress ?? 1; u.uRevealInvert = invert;
+      }
+    }
+
     _start(name) {
       this.gesture = name; this.state = "settle"; this._clock = 0; this._wantBack = false; this._urgent = false;
       if (name === "aside") this._asideUntil = this._time + 8 + Math.random() * 6;
       const g = this.data.gestures[name];
       this._fetchClip(g.entry); this._fetchClip(g.loop);
       if (this._bridged(g)) this._fetchClip(g.bridge);
+      if (this.mode === "instant") this._request(g.loop, 0);
     }
 
     // Seq positions of the entry clip that are played (the still ends are skipped).
@@ -280,16 +314,17 @@
       const nearBase = ["settle", "bridge", "unbridge"].includes(this.state)
         || (this.state === "reverse" && this._pos - first < LOOKAHEAD);
       if (this._bridged(g) && nearBase) for (let i = 0; i <= this._bridgeEnd(g); i++) want(g.bridge, i);
-      if (this.state === "settle" || this.state === "bridge") for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, first + i);
+      const instant = this.mode === "instant";
+      if (!instant && (this.state === "settle" || this.state === "bridge")) for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, first + i);
       if (this.state === "entry") {
         for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, this._pos + i);
         for (let i = 0; i < Math.max(0, this._pos + LOOKAHEAD - (last + 1)); i++) want(g.loop, i);
       }
-      if (this.state === "loop") {
+      if (this.state === "loop" || (instant && (this.state === "settle" || this.state === "fade"))) {
         for (let i = 0; i < LOOKAHEAD; i++) want(g.loop, (this._pos + i) % loopLen);
         const [lo, hi] = g.silentRun || [0, 0];
         if (hi < loopLen - 1) for (let i = lo; i <= hi; i++) want(g.loop, i);
-        if (this._wantBack) for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, last - i);
+        if (this._wantBack && !instant) for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, last - i);
       }
       if (this.state === "reverse") for (let i = 0; i < LOOKAHEAD; i++) want(g.entry, this._pos - i);
       this._evict(keep);

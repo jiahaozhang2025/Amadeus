@@ -40,6 +40,22 @@
     uniform vec2 uSwingR;       // px
     uniform float uBreath;      // px
     uniform float uShowWeights;
+    // Scanline reveal (gesture switches): while uRevealing, this layer shows the
+    // bands the reveal has reached (uReveal 0..1); uRevealInvert shows the
+    // complement, so two layers swap pixel for pixel.
+    uniform float uReveal;
+    uniform float uRevealInvert;
+    uniform float uRevealing;
+    uniform vec3 uGlow;
+
+    float hash(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+
+    // How far the incoming picture has arrived at canvas point p (0..1): 7 px
+    // bands, roughly top to bottom, each with its own random delay.
+    float reveal(vec2 p) {
+      float n = 0.6 * p.y / uCanvas.y + 0.4 * hash(vec2(floor(p.y / 7.0), 3.0)), w = 0.02;
+      return smoothstep(n - w, n + w, uReveal * (1.0 + 2.0 * w) - w);
+    }
 
     vec4 layer(vec4 c, vec2 src, vec4 rect, float atlasY, float w) {
       if (w <= 0.0) return c;
@@ -69,6 +85,14 @@
       col = layer(col, src, uMouthRect, uMouthLayers.x, uMouthLayers.y);
       col = layer(col, src, uMouthRect, uMouthLayers.z, uMouthLayers.w);
       if (uShowWeights > 0.5) col = vec4(mix(col.rgb, vec3(w.r * 0.5, w.g, 0.0), 0.55 * col.a), col.a);
+      if (uRevealing > 0.5) {
+        float m = reveal(p);
+        float shown = uRevealInvert > 0.5 ? 1.0 - m : m;
+        float edge = 4.0 * m * (1.0 - m);
+        vec4 drawn = col;
+        col = drawn * shown;
+        if (uRevealInvert < 0.5) col.rgb += uGlow * edge * drawn.a * 0.35;  // thin light on the arriving edge
+      }
       gl_FragColor = col;
     }`;
 
@@ -143,6 +167,7 @@
         uHeadAngle: 0, uHeadShift: new Float32Array([0, 0]),
         uSwingL: new Float32Array([0, 0]), uSwingR: new Float32Array([0, 0]),
         uBreath: 0, uShowWeights: 0,
+        uReveal: 1, uRevealInvert: 0, uRevealing: 0, uGlow: new Float32Array([0.85, 0.66, 0.23]),
       };
       const shader = PIXI.Shader.from(VERTEX, FRAGMENT, this.uniforms);
       for (const texture of [baseTex, partsTex]) {
