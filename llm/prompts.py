@@ -652,7 +652,8 @@ def get_system_prompt(
         lang = "日文"
 
     intent = _delegate_intent_required()
-    if lang == "英文":
+    from llm import spoken_translation as _spoken  # local patch: English persona, zh/en replies
+    if lang == "英文" or _spoken.enabled():
         with_delegate = render(_EN_WITH_DELEGATE) + render_provider_routing_addon(language="en")
         if intent:
             with_delegate += _intent_addon(
@@ -718,6 +719,9 @@ def get_language_lock_prompt() -> str:
         lang = getattr(_p, "TTS_OUTPUT_LANGUAGE", "日文")
     except Exception:
         lang = "日文"
+    from llm import spoken_translation as _spoken  # local patch
+    if _spoken.enabled():
+        return _spoken.LANGUAGE_LOCK
     return _EN_LANGUAGE_LOCK if lang == "英文" else _JA_LANGUAGE_LOCK
 
 
@@ -755,6 +759,9 @@ def wrap_user_message_for_language_lock(user_text: str) -> str:
     except Exception:
         lang = "日文"
 
+    from llm import spoken_translation as _spoken  # local patch
+    if _spoken.enabled():
+        return _spoken.wrap_user_message(text)
     if lang == "英文":
         return (
             "The following is the user's actual message. Interpret requests normally "

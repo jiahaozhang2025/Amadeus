@@ -1416,6 +1416,10 @@ class CooperativeProviderLoop:
             from server.memory_answer_time_view import answer_time_view
 
             frame = {**frame, "current": answer_time_view(event, lookup_time)}
+        if frame.get("history"):  # local patch (2026-12-01): no echoed openings in the model's view
+            from llm.spoken_translation import strip_history_echoes
+
+            frame = {**frame, "history": strip_history_echoes(frame["history"])}
         messages = [{"role":"system", "content":system},
             {"role":"user", "content":json.dumps(frame, ensure_ascii=False)}]
         query_on_text = on_text

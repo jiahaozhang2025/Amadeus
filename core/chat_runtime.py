@@ -277,8 +277,19 @@ class ChatRuntime:
             logger.info("[TTS-EMOTION] queued turn=%s id=%s reference=%s chars=%s",
                         st.turn_id, sentence_id, st.tts_emotion, len(safe_text))
 
+        # Local patch: reply text is Chinese/English; speak it in Japanese and
+        # keep the original as the Japanese line's caption translation.
+        from llm import spoken_translation as _spoken
+        spoken_text = safe_text
+        if _spoken.enabled() and _spoken.needs_translation(safe_text):
+            spoken_text = await _spoken.to_japanese(safe_text, turn_id=st.turn_id)
+            if spoken_text != safe_text:
+                async with pre_translation_cache.lock:
+                    pre_translation_cache.cache[spoken_text.strip()] = {
+                        "chinese": safe_text, "status": "completed",
+                    }
         # 并行启动预翻译，不阻塞 TTS（CLI 本地路径关闭翻译，字幕在播放时显示）
-        if _pre_translation_enabled():
+        elif _pre_translation_enabled():
             spawn_background(self._safe_start_translation(sentence_id, safe_text))
 
         # stream_tts 标志供 hybrid 路线使用：远端首 token 到达后下一句走流式 TTS
@@ -287,7 +298,7 @@ class ChatRuntime:
         logger.info("adding sentence to queue: %s", protected_text(safe_text, limit=30))
         await self._pending_sentence_items.put(TTSRequest(
             sentence_id=sentence_id,
-            text=safe_text,
+            text=spoken_text,
             is_first=st.is_first,
             stream_tts=_stream_tts_flag,
             source="chat",
