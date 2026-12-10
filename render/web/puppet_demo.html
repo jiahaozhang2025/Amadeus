@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurisu Puppet Demo</title>
+<style>
+  :root { --bg: #0f1317; --panel: #161c22; --text: #d8dee6; --muted: #8a96a3; --accent: #e0703c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; background: var(--panel); }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  button { background: #222b34; color: var(--text); border: 1px solid #33404c; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; height: calc(100vh - 56px); }
+  .stage { position: relative; background: #12171c; border-radius: 8px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .stage span { position: absolute; top: 8px; left: 10px; color: var(--muted); font-size: 12px; }
+  .stage canvas { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; height: auto; } .stage { height: 80vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kurisu: clips vs puppet</h1>
+  <button id="talk">Talk test</button>
+  <label>Face <select id="face">
+    <option value="normal">Neutral</option><option value="smile">Smile</option>
+    <option value="angry">Angry</option><option value="sad">Sad</option>
+    <option value="shy">Shy</option><option value="surprise">Surprised</option>
+    <option value="closed_eye">Eyes closed</option>
+  </select></label>
+  <button id="blink">Blink</button>
+  <button id="weights">Show weights</button>
+  <button id="zoom">Zoom face</button>
+  <label>Motion <input id="motion" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label>Hair <input id="hair" type="range" min="0" max="3" step="0.05" value="1"></label>
+  <label>Lip speed <input id="lips" type="range" min="0.4" max="2" step="0.05" value="1"></label>
+</header>
+<main>
+  <div class="stage"><span>Current clips (idle, sharp frames)</span><canvas id="clip" width="764" height="1028"></canvas></div>
+  <div class="stage" id="puppetStage"><span>Puppet</span></div>
+</main>
+<script src="vendor/pixi.min.js"></script>
+<script src="puppet/kurisu_puppet.js"></script>
+<script>
+(async function () {
+  const ASSETS = "../../assets/puppet/kurisu/";
+  const meta = await (await fetch(ASSETS + "puppet.json", { cache: "no-store" })).json();
+  let zoom = false;
+
+  // Left: the current idle clip as the app now plays it.
+  const clipCanvas = document.getElementById("clip");
+  const ctx = clipCanvas.getContext("2d");
+  const frames = await Promise.all(Array.from({ length: meta.compare.frames }, (_, i) => new Promise(resolve => {
+    const img = new Image(); img.onload = () => resolve(img);
+    img.src = ASSETS + "compare/idle_" + String(i).padStart(3, "0") + ".webp";
+  })));
+
+  // Right: the puppet.
+  const stage = document.getElementById("puppetStage");
+  const app = new PIXI.Application({ width: 764, height: 1028, backgroundAlpha: 0, antialias: true });
+  stage.appendChild(app.view);
+  const puppet = await new KurisuPuppet(PIXI).load(ASSETS);
+  app.stage.addChild(puppet.view);
+  window.puppet = puppet;
+
+  function applyZoom() {
+    const view = zoom ? [222, 90, 320, 320] : [0, 0, 764, 1028];
+    for (const c of [clipCanvas, app.view]) { c.style.aspectRatio = view[2] + " / " + view[3]; }
+    app.renderer.resize(view[2], view[3]);
+    puppet.view.position.set(-view[0], -view[1]);
+    clipCanvas.width = view[2]; clipCanvas.height = view[3];
+    clipView = view;
+  }
+  let clipView = [0, 0, 764, 1028];
+
+  // Synthetic speech: syllables ~6/s grouped into words with pauses.
+  let talkUntil = 0, syllable = { end: 0, level: 0 };
+  function speechLevel(now) {
+    if (now > talkUntil) return 0;
+    if (now > syllable.end) {
+      const pause = Math.random() < 0.15;
+      syllable = { end: now + (pause ? 260 + Math.random() * 240 : 170 + Math.random() * 110),
+        level: pause ? 0 : 0.25 + Math.random() * 0.75, start: now };
+    }
+    const k = (now - syllable.start) / (syllable.end - syllable.start);
+    return syllable.level * Math.sin(Math.PI * Math.min(1, Math.max(0, k)));
+  }
+
+  let last = performance.now(), clipIndex = 0, clipClock = 0;
+  // Test hook: advance time by hand (rAF does not run while the window is hidden).
+  window.demo = { app, step(ms) { last -= ms; frame(); app.render(); } };
+  app.ticker.add(frame);
+  function frame() {
+    const now = performance.now(), dt = (now - last) / 1000; last = now;
+    const level = speechLevel(now);
+    puppet.speaking = now < talkUntil;
+    puppet.mouthTarget = level;
+    puppet.update(dt);
+    clipClock += dt * 1000;
+    while (clipClock >= meta.compare.frameMs) { clipClock -= meta.compare.frameMs; clipIndex = (clipIndex + 1) % frames.length; }
+    ctx.clearRect(0, 0, clipCanvas.width, clipCanvas.height);
+    ctx.drawImage(frames[clipIndex], -clipView[0], -clipView[1]);
+    document.getElementById("talk").classList.toggle("on", puppet.speaking);
+  }
+
+  document.getElementById("talk").onclick = () => { talkUntil = performance.now() + 6000; };
+  document.getElementById("blink").onclick = () => puppet.blink();
+  document.getElementById("face").onchange = e => puppet.setIntent(e.target.value);
+  document.getElementById("weights").onclick = e => { puppet.showWeights = !puppet.showWeights; e.target.classList.toggle("on", puppet.showWeights); };
+  document.getElementById("zoom").onclick = e => { zoom = !zoom; e.target.classList.toggle("on", zoom); applyZoom(); };
+  document.getElementById("motion").oninput = e => { puppet.motion = Number(e.target.value); };
+  document.getElementById("hair").oninput = e => { puppet.hairAmount = Number(e.target.value); };
+  document.getElementById("lips").oninput = e => { puppet.lipSpeed = Number(e.target.value); };
+})().catch(error => { document.body.insertAdjacentHTML("beforeend", "<pre style='color:#f88;padding:16px'>" + error.stack + "</pre>"); console.error(error); });
+</script>
+</body>
+</html>

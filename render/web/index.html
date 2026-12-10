@@ -51,6 +51,8 @@
           local: './frame_texture_backend.js',
           cdn: null
       });
+      // Local patch: in-app puppet (used when characterRenderer=puppet).
+      SCRIPTS.push({ local: './puppet/kurisu_puppet.js', cdn: null });
       SCRIPTS.push({
           local: './renderer.js',
           cdn:   null   // renderer.js 没有 CDN 回退

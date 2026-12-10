@@ -374,6 +374,13 @@ class VisualProfileStore:
                     budget_mib=0 if settings.RENDER_FRAME_BUDGET_MIB == "auto" else int(settings.RENDER_FRAME_BUDGET_MIB),
                     asset_server=asset_server,
                 )
+                # Local patch: AMADEUS_CHARACTER_RENDERER=puppet draws the sprite
+                # backend with the in-app puppet (assets/puppet/kurisu) on every
+                # surface instead of the SpriteForge clips.
+                import os
+                if os.environ.get("AMADEUS_CHARACTER_RENDERER", "").strip().lower() == "puppet" and (
+                        self.project_root / "assets/puppet/kurisu/puppet.json").is_file():
+                    result["character_renderer"] = "puppet"
                 if asset_server is not None:
                     asset_server.mount_files("/visual-model", {})
                     asset_server.mount_files("/visual-core", {})

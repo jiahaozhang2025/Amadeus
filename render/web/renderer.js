@@ -1757,6 +1757,14 @@
       this._spriteforgeRuntime = new SpriteForgeRuntime(this._sprite);
       this._sprite.setCycleCompleteHandler((label) => this._spriteforgeRuntime.onCycleComplete(label));
       this._mode = "sprite";
+      // Local patch: config.character_renderer "puppet" draws the sprite backend
+      // with the in-app puppet (puppet/kurisu_puppet.js) instead of the clips.
+      // off | pending | loading | ready | failed
+      this._puppetState = "off";
+      this._puppet = null;
+      this._puppetContainer = new PIXI.Container();
+      this._puppetGraph = null;
+      this._puppetFrameSource = null;
       this._currentIntent = null;
       this._speaking = false;
       this._mouth = 0;
@@ -1785,7 +1793,9 @@
       // Initialize layers: sprite below, Live2D above, subtitles on top.
       app.stage.removeChildren();
       app.stage.addChild(this._sprite.container);
+      this._sprite.container.addChild(this._puppetContainer);
       app.stage.addChild(this._modelContainer);
+      this._puppetContainer.visible = false;
       app.stage.addChild(this._subtitle.container);
 
       this._modelContainer.visible = false;
@@ -1800,6 +1810,7 @@
         this._modelAdapter?.setViewport(this._characterViewport || null);
         this._subtitle.resize(w, h);
         this._sprite._showFrame(this._sprite._frameIdx);
+        this._layoutPuppet();
       });
 
       // Force one recalculation after the first ticker frame, when the canvas
@@ -1810,21 +1821,30 @@
     // ---- Public API ----
 
     setEmotion(emotion) {
-      if (this._mode === "sprite") this._sprite.setEmotion(emotion);
+      if (this._puppetActive()) this._puppet?.setIntent(emotion);
+      else if (this._mode === "sprite") this._sprite.setEmotion(emotion);
       else this._modelAdapter?.applyIntent(emotion);
     }
 
     setSpeaking(speaking) {
       this._speaking = speaking === true;
       if (!this._speaking) this._mouth = 0;
-      if (this._mode === "sprite") {
+      if (this._puppetActive()) {
+        if (this._puppet) {
+          this._puppet.speaking = this._speaking;
+          if (!this._speaking) this._puppet.mouthTarget = 0;
+        }
+      } else if (this._mode === "sprite") {
         if (this._spriteforgeRuntime.currentNodeId) this._spriteforgeRuntime.setSpeaking(speaking);
         else this._sprite.setSpeaking(speaking);
       } else this._modelAdapter?.setSpeaking(this._speaking);
     }
 
     setMouth(value) {
-      if (this._mode === "sprite") this._sprite.setMouth(value);
+      if (this._puppetActive()) {
+        this._mouth = this._speaking ? Math.max(0, Math.min(1, Number(value) || 0)) : 0;
+        if (this._puppet) this._puppet.mouthTarget = this._mouth;
+      } else if (this._mode === "sprite") this._sprite.setMouth(value);
       else {
         this._mouth = this._speaking ? Math.max(0, Math.min(1, Number(value) || 0)) : 0;
         this._modelAdapter?.setMouth(this._mouth);
@@ -1850,9 +1870,15 @@
         this._sprite.setSpeaking(false);
         this._sprite.setMouth(0);
       }
-      this._sprite.setActive(selected === "sprite");
-      this._configureFrameSource(selected === "sprite" ? config.frame_source : null);
+      if (config.character_renderer === "puppet" && this._puppetState === "off") this._puppetState = "pending";
+      const puppet = selected === "sprite" && this._puppetUsable();
+      this._puppetFrameSource = selected === "sprite" ? config.frame_source : null;
+      this._sprite.setActive(selected === "sprite" && !puppet);
+      this._configureFrameSource(selected === "sprite" && !puppet ? config.frame_source : null);
       this._sprite.container.visible = selected === "sprite";
+      this._sprite.sprite.visible = !puppet;
+      this._puppetContainer.visible = puppet;
+      if (puppet) this._ensurePuppet();
       this._modelContainer.visible = selected !== "sprite";
       if (selected !== "sprite") {
         if (!this._modelAdapter || this._modelKind !== selected) {
@@ -1988,6 +2014,10 @@
     }
 
     loadSpriteForgeGraph(payload) {
+      if (this._puppetUsable()) {
+        this._puppetGraph = payload || {};  // kept for the clip fallback
+        return;
+      }
       this._spriteforgeRuntime.loadGraph(payload || {});
       this._startFrameVideo();
     }
@@ -1997,13 +2027,15 @@
       // backend. Current semantic truth is replayed after the new config.
       if (options.backend && options.backend !== this._mode) return;
       this._currentIntent = { ...options, label };
-      if (this._mode === "sprite") this._spriteforgeRuntime.trigger(label, options);
+      if (this._puppetActive()) this._puppet?.setIntent(label + " " + (options.semantic_label || ""));  // resolved clip label first
+      else if (this._mode === "sprite") this._spriteforgeRuntime.trigger(label, options);
       else this._modelAdapter?.applyIntent(options.semantic_label || label);
     }
 
     releaseCharacter(options = {}) {
       this._currentIntent = null;
-      if (this._mode === "sprite") this._spriteforgeRuntime.release(options);
+      if (this._puppetActive()) this._puppet?.setIntent("normal");
+      else if (this._mode === "sprite") this._spriteforgeRuntime.release(options);
       else this._modelAdapter?.release();
     }
 
@@ -2022,6 +2054,7 @@
     setCharacterViewportBounds(bounds) {
       this._characterViewport = bounds || null;
       this._sprite.setViewportBounds(bounds);
+      this._layoutPuppet();
       this._modelAdapter?.setViewport(bounds);
     }
 
@@ -2055,6 +2088,62 @@
 
     // ---- Internals ----
 
+    _puppetUsable() {
+      return this._puppetState !== "off" && this._puppetState !== "failed";
+    }
+
+    _puppetActive() {
+      return this._mode === "sprite" && this._puppetUsable();
+    }
+
+    _ensurePuppet() {
+      if (this._puppetState !== "pending") return;
+      this._puppetState = "loading";
+      const base = new URL("../../assets/puppet/kurisu/", document.baseURI).href;
+      new window.KurisuPuppet(PIXI).load(base).then(puppet => {
+        this._puppet = puppet;
+        this._puppetContainer.addChild(puppet.view);
+        this._puppetState = "ready";
+        puppet.speaking = this._speaking;
+        puppet.mouthTarget = this._mouth;
+        puppet.setIntent(this._currentIntent ? this._currentIntent.label + " " + (this._currentIntent.semantic_label || "") : "normal");
+        app.ticker.add(() => {
+          if (this._puppetContainer.worldVisible && !document.hidden) puppet.update(app.ticker.deltaMS / 1000);
+        });
+        this._layoutPuppet();
+        console.log("[Puppet] ready");
+      }).catch(error => {
+        console.warn("[Puppet] unavailable; using the SpriteForge clips:", error);
+        this._puppetState = "failed";
+        this._puppetContainer.visible = false;
+        this._sprite.sprite.visible = true;
+        if (this._mode !== "sprite") return;
+        this._sprite.setActive(true);
+        this._configureFrameSource(this._puppetFrameSource);
+        if (this._puppetGraph) this.loadSpriteForgeGraph(this._puppetGraph);
+        this._sprite.setSpeaking(this._speaking);
+      });
+    }
+
+    // Same framing as SpriteRenderer._applyCurrentTransform: fit the authored
+    // canvas, bottom-centred.
+    _layoutPuppet() {
+      const puppet = this._puppet;
+      if (!puppet) return;
+      const view = puppet.view;
+      view.pivot.set(puppet.width / 2, puppet.height);
+      const b = this._sprite._viewportBounds;
+      if (b) {
+        const scale = Math.min(b.width * 0.64 / puppet.width, b.height * 0.90 / puppet.height);
+        view.scale.set(scale);
+        view.position.set(b.x + b.width * 0.52, b.y + b.height - Math.max(3, b.height * 0.012));
+        return;
+      }
+      const h = app.screen.height;
+      view.scale.set(h / puppet.height);
+      view.position.set(app.screen.width / 2, h);
+    }
+
     _onResize() {
       const w = app.screen.width;
       const h = app.screen.height;
@@ -2062,6 +2151,7 @@
       this._modelAdapter?.setViewport(this._characterViewport || null);
       this._subtitle.resize(w, h);
       this._sprite._showFrame(this._sprite._frameIdx);
+      this._layoutPuppet();
     }
   }
 
