@@ -13,6 +13,7 @@
 import base64
 import json
 import logging
+import os
 import re
 import time
 import uuid
@@ -407,6 +408,12 @@ def remote_llm_messages_query(
         if role_request_profile is None:
             options = dict(model=requested_model, max_completion_tokens=max(1, int(max_tokens)),
                            reasoning_effort="low", stream=on_text is not None)
+            # Local: OpenAI-compatible hosts such as xAI Grok 4 reject reasoning_effort.
+            effort = os.getenv("OPENAI_REASONING_EFFORT", "").strip().lower()
+            if effort == "omit":
+                options.pop("reasoning_effort")
+            elif effort:
+                options["reasoning_effort"] = effort
             if provider_usage is not None and on_text is not None:
                 options["stream_options"] = {"include_usage": True}
             if json_output:
@@ -814,6 +821,13 @@ def _local_messages_query(
                 "num_predict": max(1, int(max_tokens)),
             },
         }
+        # Local: thinking models (Qwen3.x) think by default in Ollama, and its
+        # default context is small. Both are opt-in .env overrides.
+        if os.getenv("OLLAMA_THINK", "").strip().lower() in {"0", "false", "no", "off"}:
+            payload["think"] = False
+        num_ctx = os.getenv("OLLAMA_NUM_CTX", "").strip()
+        if num_ctx.isdigit():
+            payload["options"]["num_ctx"] = int(num_ctx)
         if on_text is not None:
             return _local_messages_stream(url, payload, timeout=timeout, on_text=on_text, ollama=True)
         response = requests.post(url, json=payload, timeout=float(timeout))
