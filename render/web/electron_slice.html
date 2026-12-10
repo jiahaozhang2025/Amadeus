@@ -40,12 +40,12 @@
       align-items: stretch;
       gap: 0.34em;
       padding: 0.34em 0.65em;
-      border: 1px solid rgba(91, 239, 215, 0.42);
+      border: 1px solid rgba(230, 187, 100, 0.42);
       border-radius: 1.05em;
       background:
-        linear-gradient(135deg, rgba(3, 26, 30, 0.88), rgba(5, 20, 28, 0.74)),
-        repeating-linear-gradient(0deg, rgba(148, 255, 230, 0.055) 0 1px, transparent 1px 5px);
-      box-shadow: 0 16px 48px rgba(0, 12, 18, 0.34), 0 0 46px rgba(50, 238, 207, 0.13);
+        linear-gradient(135deg, rgba(24, 19, 9, 0.88), rgba(24, 19, 9, 0.74)),
+        repeating-linear-gradient(0deg, rgba(231, 211, 172, 0.055) 0 1px, transparent 1px 5px);
+      box-shadow: 0 16px 48px rgba(13, 10, 5, 0.34), 0 0 46px rgba(224, 171, 64, 0.13);
       backdrop-filter: blur(10px) saturate(1.08);
     }
     #wallpaper-keyboard-toggle[hidden],
@@ -70,7 +70,7 @@
       min-width: 0;
       min-height: 1.8em;
       padding: 0 0.2em;
-      color: rgba(190, 255, 239, 0.72);
+      color: rgba(240, 228, 205, 0.72);
       font-size: clamp(10px, 0.66vw, 12px);
       line-height: 1;
       letter-spacing: 0.03em;
@@ -80,11 +80,11 @@
       width: 0.95em;
       height: 0.95em;
       flex: 0 0 auto;
-      color: rgba(114, 245, 221, 0.86);
-      filter: drop-shadow(0 0 3px rgba(73, 244, 218, 0.36));
+      color: rgba(234, 198, 125, 0.86);
+      filter: drop-shadow(0 0 3px rgba(228, 182, 89, 0.36));
     }
     .wallpaper-keyboard-composer-header strong {
-      color: rgba(207, 255, 241, 0.94);
+      color: rgba(244, 235, 218, 0.94);
       font-size: 1.12em;
       font-weight: 700;
       line-height: 1;
@@ -99,11 +99,11 @@
       place-items: center;
       margin: 0;
       padding: 0;
-      border: 1px solid rgba(94, 242, 216, 0.48);
+      border: 1px solid rgba(231, 189, 105, 0.48);
       border-radius: 999px;
-      background: rgba(4, 27, 30, 0.34);
-      box-shadow: 0 0 8px rgba(84, 255, 221, 0.20);
-      color: rgba(198, 255, 239, 0.80);
+      background: rgba(25, 20, 9, 0.34);
+      box-shadow: 0 0 8px rgba(231, 190, 108, 0.20);
+      color: rgba(242, 232, 211, 0.80);
       cursor: pointer;
       font: inherit;
       font-size: clamp(10px, 0.7vw, 12px);
@@ -112,17 +112,17 @@
     .wallpaper-keyboard-composer-close:hover,
     .wallpaper-keyboard-composer-close:focus-visible {
       outline: none;
-      border-color: rgba(137, 255, 225, 0.80);
-      color: rgba(210, 255, 242, 0.96);
-      box-shadow: 0 0 10px rgba(84, 255, 221, 0.34);
+      border-color: rgba(228, 207, 164, 0.80);
+      color: rgba(245, 237, 220, 0.96);
+      box-shadow: 0 0 10px rgba(231, 190, 108, 0.34);
       transform: translateY(-1px) scale(1.04);
     }
     .wallpaper-keyboard-composer-input,
     .wallpaper-keyboard-composer-send {
-      border: 1px solid rgba(105, 230, 214, 0.42);
-      background: rgba(3, 23, 29, 0.36);
-      color: #d5fff8;
-      box-shadow: inset 0 1px 0 rgba(205, 255, 248, 0.04);
+      border: 1px solid rgba(230, 188, 105, 0.42);
+      background: rgba(23, 18, 9, 0.36);
+      color: #F6EEDE;
+      box-shadow: inset 0 1px 0 rgba(244, 235, 216, 0.04);
       font: inherit;
       font-size: clamp(11px, 0.74vw, 13px);
       letter-spacing: 0.025em;
@@ -147,7 +147,7 @@
     .wallpaper-keyboard-composer-send:hover,
     .wallpaper-keyboard-composer-send:focus-visible {
       outline: none;
-      background: rgba(14, 81, 82, 0.92);
+      background: rgba(70, 55, 26, 0.92);
     }
     .wallpaper-keyboard-composer-input {
       width: 100%;
@@ -165,42 +165,42 @@
     }
     .wallpaper-keyboard-composer-input::-webkit-scrollbar { display: none; }
     .wallpaper-keyboard-composer-input:focus {
-      border-color: rgba(124, 255, 238, 0.90);
-      box-shadow: 0 0 0 2px rgba(64, 240, 216, 0.12), inset 0 1px 0 rgba(205, 255, 248, 0.08);
+      border-color: rgba(226, 202, 153, 0.90);
+      box-shadow: 0 0 0 2px rgba(226, 177, 78, 0.12), inset 0 1px 0 rgba(244, 235, 216, 0.08);
     }
-    .wallpaper-keyboard-composer-input::placeholder { color: rgba(200, 255, 245, 0.56); }
+    .wallpaper-keyboard-composer-input::placeholder { color: rgba(243, 233, 212, 0.56); }
     .wallpaper-keyboard-composer-send {
       min-width: 4.25em;
       min-height: 0;
       height: 1.9em;
       padding: 0 0.78em;
       border-radius: 0.72em;
-      background: rgba(3, 23, 29, 0.36);
-      color: rgba(213, 255, 248, 0.88);
+      background: rgba(23, 18, 9, 0.36);
+      color: rgba(246, 238, 222, 0.88);
       cursor: pointer;
     }
     .wallpaper-keyboard-composer-send:disabled,
     .wallpaper-keyboard-composer-input:disabled { opacity: 0.42; cursor: not-allowed; }
     .wallpaper-keyboard-composer-send:disabled {
-      border-color: rgba(159, 183, 180, 0.24);
-      background: rgba(18, 30, 33, 0.38);
+      border-color: rgba(217, 186, 125, 0.24);
+      background: rgba(33, 28, 18, 0.38);
       box-shadow: none;
-      color: rgba(205, 225, 222, 0.38);
+      color: rgba(225, 218, 205, 0.38);
       filter: grayscale(0.8);
     }
     .wallpaper-keyboard-composer-status {
       margin-left: auto;
       min-height: 1em;
-      color: #91fff1;
+      color: #E6D2AA;
       font-size: clamp(11px, 0.72vw, 13px);
       letter-spacing: 0.05em;
-      text-shadow: 0 0 6px #2ff2d3;
+      text-shadow: 0 0 6px #E0AB41;
       pointer-events: none;
     }
     .wallpaper-keyboard-composer-hints {
       flex: 0 0 auto;
       margin-left: calc(0.2em + 0.95em + 0.42em);
-      color: rgba(200, 255, 245, 0.62);
+      color: rgba(243, 233, 212, 0.62);
       font-size: clamp(11px, 0.72vw, 13px);
       letter-spacing: 0.025em;
       white-space: nowrap;
@@ -208,19 +208,19 @@
     #wallpaper-keyboard-toggle.has-chat-controls > button { position: relative; top: auto; right: auto; flex: 0 0 auto; }
     #wallpaper-keyboard-composer.has-chat-controls {
       max-height: none; padding: 8px 14px; gap: 5px;
-      border: 1px solid rgba(91, 239, 215, .38); border-radius: 16px;
-      background: linear-gradient(135deg, rgba(3, 26, 30, .9), rgba(5, 20, 28, .86)), repeating-linear-gradient(0deg, rgba(148, 255, 230, .025) 0 1px, transparent 1px 5px);
-      box-shadow: 0 12px 36px rgba(0, 12, 18, .3), 0 0 28px rgba(50, 238, 207, .08); backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 187, 100, .38); border-radius: 16px;
+      background: linear-gradient(135deg, rgba(24, 19, 9, .9), rgba(24, 19, 9, .86)), repeating-linear-gradient(0deg, rgba(231, 211, 172, .025) 0 1px, transparent 1px 5px);
+      box-shadow: 0 12px 36px rgba(13, 10, 5, .3), 0 0 28px rgba(224, 171, 64, .08); backdrop-filter: blur(12px);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     .has-chat-controls .wallpaper-keyboard-composer-header { height: 20px; padding: 0; gap: 6px; }
-    .has-chat-controls .wallpaper-keyboard-composer-header strong { color: #9bccbf; font: 600 10px ui-monospace, monospace; letter-spacing: .14em; }
-    .has-chat-controls .wallpaper-keyboard-composer-status { color: #a6c6bd; font: 11px system-ui, sans-serif; text-shadow: none; letter-spacing: 0; }
+    .has-chat-controls .wallpaper-keyboard-composer-header strong { color: #DDC18A; font: 600 10px ui-monospace, monospace; letter-spacing: .14em; }
+    .has-chat-controls .wallpaper-keyboard-composer-status { color: #DEC38E; font: 11px system-ui, sans-serif; text-shadow: none; letter-spacing: 0; }
     .has-chat-controls .wallpaper-keyboard-composer-form { gap: 6px; }
     .has-chat-controls .wallpaper-keyboard-composer-input {
       min-height: 42px; max-height: 42px; padding: 2px; font: 13px/1.5 system-ui, sans-serif;
       border: 0; border-radius: 0; background: transparent; box-shadow: none;
-      color: #eff5f2; letter-spacing: 0; caret-color: #a2e6d0;
+      color: #eff5f2; letter-spacing: 0; caret-color: #E4CFA4;
     }
     .has-chat-controls .wallpaper-keyboard-composer-input:focus { border: 0; box-shadow: none; }
     .has-chat-controls .wallpaper-keyboard-composer-input::placeholder { color: #81938f; }
@@ -252,9 +252,68 @@
     .composer-attachment img { width: 36px; height: 32px; object-fit: cover; border-radius: 6px; }
     .composer-attachment span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .composer-attachment button { color: inherit; border: 0; background: transparent; cursor: pointer; padding: 6px; }
-    .composer-window-picker { position: absolute; bottom: 100%; left: 0; right: 0; max-height: 220px; overflow-y: auto; margin-bottom: 8px; padding: 8px; border: 1px solid #344b43; border-radius: 16px; background: #1c2928; box-shadow: 0 8px 24px #0018; color: #d1dfd9; }
+    .composer-window-picker { position: absolute; bottom: 100%; left: 0; right: 0; max-height: 220px; overflow-y: auto; margin-bottom: 8px; padding: 8px; border: 1px solid #344b43; border-radius: 16px; background: #29251C; box-shadow: 0 8px 24px #0018; color: #d1dfd9; }
     .composer-window-picker button { display: block; width: 100%; text-align: left; padding: 9px; border: 0; border-radius: 7px; color: inherit; background: transparent; cursor: pointer; font: 12px system-ui, sans-serif; }
     .composer-window-picker button:hover { background: #ffffff0d; }
+    /* Local patch (2026-12-01): typebox matches the subtitle caption art — same
+       weathered frame image, gold rule, square corners, Arial/YaHei text.
+       "html body" outranks the base rules and crt_canvas_surface.js's injected CSS. */
+    html body #wallpaper-keyboard-composer.has-chat-controls {
+      border: 0; border-radius: 0; padding: 12px 16px 10px;
+      background: url(/assets/images/subtitle_frame_big.png) center / 100% 100%, #0b0907;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .65); backdrop-filter: none;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+    }
+    html body .has-chat-controls .wallpaper-keyboard-composer-header strong { color: #d9a93a; font: 700 11px Arial, sans-serif; letter-spacing: .22em; }
+    html body .has-chat-controls .wallpaper-keyboard-composer-status { color: #cdbfa6; font: 11px Arial, "Microsoft YaHei", sans-serif; }
+    html body .has-chat-controls .wallpaper-keyboard-composer-input {
+      color: #f2f7fb; font: 15px/1.5 Arial, "Microsoft YaHei", sans-serif; caret-color: #e2b546; text-shadow: 0 1px 2px #000;
+    }
+    html body .has-chat-controls .wallpaper-keyboard-composer-input::placeholder { color: #a89a85; }
+    html body .composer-tool, html body .has-chat-controls .wallpaper-keyboard-composer-close { color: #cdbfa6; border-radius: 0; }
+    html body .composer-tool:hover, html body .has-chat-controls .wallpaper-keyboard-composer-close:hover { background: rgba(217, 169, 58, .14); color: #f3d27c; }
+    html body .composer-tool:focus-visible, html body .has-chat-controls .wallpaper-keyboard-composer-send:focus-visible { outline: 2px solid #d9a93a; }
+    html body .composer-tool[aria-pressed="true"] { color: #e8bd52; }
+    html body .composer-auip[aria-pressed="true"] { background: rgba(217, 169, 58, .15); }
+    html body .composer-tool small { color: #cdbfa6; }
+    html body .composer-voice-label { color: #a89a85; font-family: Arial, "Microsoft YaHei", sans-serif; }
+    html body .composer-attachment { color: #cdbfa6; }
+    html body .composer-attachment img { border-radius: 0; }
+    html body .has-chat-controls .wallpaper-keyboard-composer-send { border-radius: 0; background: #d9a93a; color: #1b1408; }
+    html body .has-chat-controls .wallpaper-keyboard-composer-send:disabled { background: #3a3125; color: #7d6d55; }
+    html body .crt-canvas-surface-status,
+    html body .wallpaper-keyboard-composer-toggle.crt-canvas-surface-status {
+      border: 0; border-top: 2px solid #d9a93a; border-radius: 0; padding: 5px 10px; opacity: 1;
+      background: url(/assets/images/subtitle_frame_big.png) center / 100% 100%, #0b0907;
+      color: #e9dcc3; font: 700 10px Arial, sans-serif; letter-spacing: .14em; text-shadow: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .55);
+    }
+    html body .crt-canvas-surface-dot {
+      border: 1px solid #d9a93a; border-radius: 0; opacity: 1; box-shadow: none;
+      background: #0b0907;
+    }
+    /* Canvas card: same frame texture, gold top rule, square corners, caption font. */
+    html body .crt-canvas-surface-card {
+      border: 0; border-top: 2px solid #d9a93a; border-radius: 0;
+      /* Stretched tall, the frame's own gold line blurs; cover it, keep the edge texture. */
+      background: linear-gradient(#050403, #050403) top / 100% 22px no-repeat,
+        url(/assets/images/subtitle_frame_big.png) center / 100% 100%, #0b0907;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .6); backdrop-filter: none;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+    }
+    html body .crt-canvas-surface-card * { font-family: inherit; }
+    html body .crt-canvas-surface-card code, html body .crt-canvas-surface-card pre { font-family: Consolas, monospace; }
+    html body .crt-canvas-surface-card .crt-canvas-semantic-header span { color: #d9a93a; letter-spacing: .18em; }
+    html body .crt-canvas-surface-card .crt-canvas-pane,
+    html body .crt-canvas-surface-card .crt-canvas-signal,
+    html body .crt-canvas-surface-card .crt-canvas-progress,
+    html body .crt-canvas-surface-card .crt-canvas-progress i,
+    html body .crt-canvas-surface-card button,
+    html body .crt-canvas-surface-card input,
+    html body .crt-canvas-surface-card textarea { border-radius: 0 !important; }
+    html body .crt-canvas-surface-card .crt-canvas-pane { background: rgba(5, 4, 2, .55); border-color: rgba(217, 169, 58, .22); }
+    html body .crt-canvas-surface-card .crt-canvas-progress i { background: linear-gradient(90deg, #8c6924, #f3d27c); }
+    html body .crt-canvas-surface-dot span { background: #f3d27c; box-shadow: 0 0 6px rgba(243, 210, 124, .7); }
   </style>
 </head>
 <body>

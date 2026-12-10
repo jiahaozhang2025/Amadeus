@@ -228,7 +228,7 @@ const COMPANION_PORTRAIT_CACHE = process.env.AMADEUS_COMPANION_PORTRAIT_CACHE ||
 const COMPANION_PORTRAIT_DIR = path.join(PROJECT_ROOT, 'assets', 'companion', 'kurisu')
 const TITLE_BAR_THEMES = {
   classic: { color: '#F6F7F9', symbolColor: '#202124', height: 48 },
-  'wallpaper-slice': { color: '#061116', symbolColor: '#D4F8EF', height: 48 },
+  'wallpaper-slice': { color: '#0B0907', symbolColor: '#F2EEE6', height: 48 },
 } as const
 
 function setMainWindowTheme(theme: unknown): boolean {

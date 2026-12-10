@@ -77,23 +77,23 @@ const HTML_SAMPLE = `<!doctype html>
         margin: 0;
         min-height: 100vh;
         font-family: Inter, system-ui, sans-serif;
-        color: #d8fff2;
+        color: #F6EFE1;
         background:
-          radial-gradient(circle at 18% 18%, rgba(130, 255, 224, 0.20), transparent 34%),
-          linear-gradient(135deg, #05191d, #10172a 62%, #1e1230);
+          radial-gradient(circle at 18% 18%, rgba(227, 204, 158, 0.20), transparent 34%),
+          linear-gradient(135deg, #191409, #10172a 62%, #1e1230);
       }
       main { padding: 20px; }
       h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 0; }
-      p { margin: 0 0 18px; color: rgba(216, 255, 242, 0.72); line-height: 1.45; }
+      p { margin: 0 0 18px; color: rgba(246, 239, 225, 0.72); line-height: 1.45; }
       .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .cell {
-        border: 1px solid rgba(147, 255, 229, 0.28);
+        border: 1px solid rgba(231, 211, 171, 0.28);
         border-radius: 14px;
         padding: 12px;
-        background: rgba(4, 28, 34, 0.52);
+        background: rgba(28, 22, 10, 0.52);
       }
       strong { display: block; font-size: 20px; }
-      span { color: rgba(216, 255, 242, 0.62); font-size: 11px; text-transform: uppercase; }
+      span { color: rgba(246, 239, 225, 0.62); font-size: 11px; text-transform: uppercase; }
     </style>
   </head>
   <body>

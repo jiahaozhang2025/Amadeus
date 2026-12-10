@@ -5,12 +5,12 @@
 }
 
 .work-preview-shell {
-  --preview-bg: #031014;
-  --preview-panel: #061b20;
-  --preview-line: rgba(109, 255, 226, 0.42);
-  --preview-line-strong: rgba(109, 255, 226, 0.82);
-  --preview-text: #c8fff4;
-  --preview-muted: rgba(190, 250, 238, 0.58);
+  --preview-bg: #110D06;
+  --preview-panel: #1C160A;
+  --preview-line: rgba(235, 200, 129, 0.42);
+  --preview-line-strong: rgba(235, 200, 129, 0.82);
+  --preview-text: #F3E9D4;
+  --preview-muted: rgba(239, 226, 201, 0.58);
   --preview-live: #7dffb4;
   --preview-warn: #ffd87d;
   --preview-error: #f2a6ff;
@@ -24,14 +24,14 @@
   overflow: hidden;
   color: var(--preview-text);
   background:
-    radial-gradient(circle at 54% 18%, rgba(109, 255, 226, 0.095), transparent 30%),
+    radial-gradient(circle at 54% 18%, rgba(235, 200, 129, 0.095), transparent 30%),
     radial-gradient(circle at 88% 82%, rgba(187, 122, 255, 0.075), transparent 28%),
-    linear-gradient(180deg, #07171b, var(--preview-bg) 45%, #020607);
-  border: 1px solid rgba(109, 255, 226, 0.52);
+    linear-gradient(180deg, #191409, var(--preview-bg) 45%, #020607);
+  border: 1px solid rgba(235, 200, 129, 0.52);
   border-radius: 28px;
   box-shadow:
-    inset 0 0 0 1px rgba(109, 255, 226, 0.06),
-    inset 0 0 30px rgba(0, 255, 220, 0.045);
+    inset 0 0 0 1px rgba(235, 200, 129, 0.06),
+    inset 0 0 30px rgba(219, 158, 36, 0.045);
   font-family: Consolas, 'Cascadia Mono', 'Microsoft YaHei UI', monospace;
   user-select: none;
 }
@@ -42,8 +42,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(109, 255, 226, 0.035) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(109, 255, 226, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 200, 129, 0.035) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(235, 200, 129, 0.028) 1px, transparent 1px),
     repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
   background-size: 40px 40px, 40px 40px, auto;
 }
@@ -57,7 +57,7 @@
   gap: 12px;
   padding: 6px 8px 6px 13px;
   border-bottom: 1px solid var(--preview-line);
-  background: linear-gradient(180deg, rgba(8, 40, 45, 0.9), rgba(3, 20, 24, 0.84));
+  background: linear-gradient(180deg, rgba(38, 30, 15, 0.9), rgba(20, 16, 7, 0.84));
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -93,7 +93,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.015em;
-  text-shadow: 0 0 16px rgba(109, 255, 226, 0.18);
+  text-shadow: 0 0 16px rgba(235, 200, 129, 0.18);
 }
 
 .work-preview-status-dot {
@@ -160,9 +160,9 @@
   place-items: center;
   border: 1px solid var(--preview-line-strong);
   border-radius: 50%;
-  color: #041014;
+  color: #110E07;
   background: var(--preview-text);
-  box-shadow: 0 0 12px rgba(109, 255, 226, 0.28);
+  box-shadow: 0 0 12px rgba(235, 200, 129, 0.28);
   font-family: Georgia, serif;
   font-style: normal;
   font-weight: 700;
@@ -173,10 +173,10 @@
   height: 23px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(109, 255, 226, 0.26);
+  border: 1px solid rgba(235, 200, 129, 0.26);
   border-radius: 7px;
   color: var(--preview-text);
-  background: rgba(3, 22, 26, 0.74);
+  background: rgba(21, 17, 8, 0.74);
   font-family: inherit;
   font-size: 15px;
   line-height: 1;
@@ -186,14 +186,14 @@
 .work-preview-window-actions button:hover,
 .work-preview-window-actions button:focus-visible {
   border-color: var(--preview-line-strong);
-  background: rgba(13, 54, 58, 0.88);
+  background: rgba(51, 41, 20, 0.88);
   outline: none;
 }
 
 .work-preview-window-actions button:disabled {
-  border-color: rgba(109, 255, 226, 0.1);
-  color: rgba(190, 250, 238, 0.24);
-  background: rgba(3, 22, 26, 0.4);
+  border-color: rgba(235, 200, 129, 0.1);
+  color: rgba(239, 226, 201, 0.24);
+  background: rgba(21, 17, 8, 0.4);
   cursor: default;
 }
 
@@ -212,10 +212,10 @@
   padding: 4px;
   border: 1px solid var(--preview-line);
   border-radius: 0;
-  background: rgba(1, 7, 9, 0.86);
+  background: rgba(7, 6, 3, 0.86);
   box-shadow:
-    inset 0 0 0 1px rgba(109, 255, 226, 0.05),
-    0 0 30px rgba(0, 255, 220, 0.065);
+    inset 0 0 0 1px rgba(235, 200, 129, 0.05),
+    0 0 30px rgba(219, 158, 36, 0.065);
 }
 
 .work-preview-viewport {
@@ -233,11 +233,11 @@
   height: 100%;
   display: grid;
   place-items: center;
-  color: rgba(190, 250, 238, 0.3);
+  color: rgba(239, 226, 201, 0.3);
   font-size: 10px;
   letter-spacing: 0.18em;
   background:
-    radial-gradient(circle at center, rgba(109, 255, 226, 0.06), transparent 42%),
+    radial-gradient(circle at center, rgba(235, 200, 129, 0.06), transparent 42%),
     #050708;
 }
 
@@ -250,8 +250,8 @@
   gap: 10px;
   color: var(--preview-text);
   background:
-    radial-gradient(circle at center, rgba(109, 255, 226, 0.12), transparent 38%),
-    linear-gradient(180deg, rgba(3, 17, 20, 0.97), rgba(1, 7, 9, 0.99));
+    radial-gradient(circle at center, rgba(235, 200, 129, 0.12), transparent 38%),
+    linear-gradient(180deg, rgba(17, 13, 6, 0.97), rgba(7, 6, 3, 0.99));
 }
 
 .work-preview-auip-stage strong {
@@ -273,9 +273,9 @@
   height: 54px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(109, 255, 226, 0.3);
+  border: 1px solid rgba(235, 200, 129, 0.3);
   border-radius: 50%;
-  box-shadow: inset 0 0 22px rgba(109, 255, 226, 0.08);
+  box-shadow: inset 0 0 22px rgba(235, 200, 129, 0.08);
 }
 
 .work-preview-auip-mark::before,
@@ -303,9 +303,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #041014;
-  background: linear-gradient(145deg, #c8fff4, #67d6c8);
-  box-shadow: 0 0 28px rgba(109, 255, 226, 0.24);
+  color: #110E07;
+  background: linear-gradient(145deg, #F3E9D4, #D6B167);
+  box-shadow: 0 0 28px rgba(235, 200, 129, 0.24);
   font-family: Georgia, serif;
   font-size: 17px;
   font-weight: 700;
@@ -346,9 +346,9 @@
   align-items: center;
   gap: 10px;
   padding: 0 12px;
-  border-top: 1px solid rgba(109, 255, 226, 0.18);
+  border-top: 1px solid rgba(235, 200, 129, 0.18);
   color: var(--preview-muted);
-  background: rgba(3, 17, 20, 0.92);
+  background: rgba(17, 13, 6, 0.92);
   font-size: 8px;
   letter-spacing: 0.1em;
 }

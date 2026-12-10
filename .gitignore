@@ -149,3 +149,6 @@ tools/debug_mouth/*.png
 
 # Generated, independently versioned defaults are injected only into distributions.
 /assets/bundled/
+
+# Local caption theme: backups made on first run (git has the originals)
+tools/local/caption_theme_originals/

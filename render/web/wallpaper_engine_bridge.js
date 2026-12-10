@@ -780,21 +780,21 @@
       el.style.right = "10px";
       el.style.zIndex = "2147483647";
       el.style.padding = "4px 7px";
-      el.style.border = "1px solid rgba(120, 255, 210, 0.75)";
+      el.style.border = "1px solid rgba(225, 200, 150, 0.75)";
       el.style.borderRadius = "4px";
-      el.style.background = "rgba(0, 18, 22, 0.72)";
-      el.style.color = "#86ffd7";
+      el.style.background = "rgba(16, 13, 6, 0.72)";
+      el.style.color = "#E4CEA1";
       el.style.font = "12px/1.2 Consolas, monospace";
       el.style.pointerEvents = "none";
-      el.style.textShadow = "0 0 6px rgba(80, 255, 210, 0.75)";
+      el.style.textShadow = "0 0 6px rgba(231, 188, 104, 0.75)";
       el.style.mixBlendMode = "normal";
       document.body.appendChild(el);
       var count = 0;
       setInterval(function () {
         count++;
         el.textContent = "WE DOM " + count;
-        el.style.color = count % 2 ? "#86ffd7" : "#ffd36f";
-        el.style.borderColor = count % 2 ? "rgba(120, 255, 210, 0.75)" : "rgba(255, 211, 111, 0.75)";
+        el.style.color = count % 2 ? "#E4CEA1" : "#ffd36f";
+        el.style.borderColor = count % 2 ? "rgba(225, 200, 150, 0.75)" : "rgba(255, 211, 111, 0.75)";
       }, 1000);
       clientLog("dom.sentinel_installed", { id: el.id });
     } catch (err) {

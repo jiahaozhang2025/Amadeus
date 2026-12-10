@@ -531,7 +531,7 @@
         z-index: 8;
         overflow: hidden;
         pointer-events: none;
-        color: rgba(198, 255, 239, 0.92);
+        color: rgba(242, 232, 211, 0.92);
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       }
 
@@ -541,12 +541,12 @@
         right: max(12px, 3.4%);
         width: 16px;
         height: 16px;
-        border: 1px solid rgba(94, 242, 216, 0.48);
+        border: 1px solid rgba(231, 189, 105, 0.48);
         border-radius: 999px;
         background:
-          radial-gradient(circle at 50% 50%, rgba(198, 255, 239, 0.96) 0 18%, rgba(62, 238, 198, 0.42) 19% 38%, transparent 39%),
-          rgba(4, 27, 30, 0.34);
-        box-shadow: 0 0 8px rgba(84, 255, 221, 0.34), 0 0 24px rgba(37, 233, 202, 0.16);
+          radial-gradient(circle at 50% 50%, rgba(242, 232, 211, 0.96) 0 18%, rgba(226, 175, 74, 0.42) 19% 38%, transparent 39%),
+          rgba(25, 20, 9, 0.34);
+        box-shadow: 0 0 8px rgba(231, 190, 108, 0.34), 0 0 24px rgba(221, 164, 49, 0.16);
         opacity: 0.82;
         cursor: pointer;
         pointer-events: auto;
@@ -558,16 +558,16 @@
         right: calc(max(12px, 3.4%) + 22px);
         min-height: 18px;
         padding: 2px 7px;
-        border: 1px solid rgba(94, 242, 216, 0.18);
+        border: 1px solid rgba(231, 189, 105, 0.18);
         border-radius: 999px;
-        background: rgba(4, 23, 28, 0.42);
-        color: rgba(190, 255, 239, 0.72);
+        background: rgba(23, 18, 9, 0.42);
+        color: rgba(240, 228, 205, 0.72);
         font: inherit;
         font-size: 9px;
         line-height: 1;
         letter-spacing: 0;
         text-transform: uppercase;
-        box-shadow: 0 0 18px rgba(37, 233, 202, 0.1);
+        box-shadow: 0 0 18px rgba(221, 164, 49, 0.1);
         cursor: pointer;
         opacity: 0.72;
         pointer-events: auto;
@@ -594,8 +594,8 @@
         position: absolute;
         inset: 5px;
         border-radius: inherit;
-        background: rgba(210, 255, 242, 0.96);
-        box-shadow: 0 0 7px rgba(137, 255, 225, 0.8);
+        background: rgba(245, 237, 220, 0.96);
+        box-shadow: 0 0 7px rgba(228, 207, 164, 0.8);
       }
 
       .crt-canvas-surface-dot:hover,
@@ -620,12 +620,12 @@
         flex-direction: column;
         gap: 6px;
         padding: 7px;
-        border: 1px solid rgba(91, 239, 215, 0.42);
+        border: 1px solid rgba(230, 187, 100, 0.42);
         border-radius: 16px;
         background:
-          linear-gradient(135deg, rgba(3, 26, 30, 0.88), rgba(5, 20, 28, 0.74)),
-          repeating-linear-gradient(0deg, rgba(148, 255, 230, 0.055) 0 1px, transparent 1px 5px);
-        box-shadow: 0 16px 48px rgba(0, 12, 18, 0.34), 0 0 46px rgba(50, 238, 207, 0.13);
+          linear-gradient(135deg, rgba(24, 19, 9, 0.88), rgba(24, 19, 9, 0.74)),
+          repeating-linear-gradient(0deg, rgba(231, 211, 172, 0.055) 0 1px, transparent 1px 5px);
+        box-shadow: 0 16px 48px rgba(13, 10, 5, 0.34), 0 0 46px rgba(224, 171, 64, 0.13);
         backdrop-filter: blur(10px) saturate(1.08);
         overflow: hidden;
         pointer-events: auto;
@@ -643,14 +643,14 @@
         flex: 0 0 auto;
         min-height: 34px;
         padding: 4px 72px 7px 8px;
-        border-bottom: 1px solid rgba(105, 230, 214, 0.12);
+        border-bottom: 1px solid rgba(230, 188, 105, 0.12);
         cursor: default;
       }
 
       .crt-canvas-semantic-header span {
         display: block;
         margin-bottom: 3px;
-        color: rgba(157, 234, 219, 0.64);
+        color: rgba(228, 206, 163, 0.64);
         font-size: 8px;
         line-height: 1;
         text-transform: uppercase;
@@ -659,7 +659,7 @@
       .crt-canvas-semantic-header strong {
         display: block;
         overflow: hidden;
-        color: rgba(207, 255, 241, 0.94);
+        color: rgba(244, 235, 218, 0.94);
         font-size: clamp(12px, 2.2vw, 15px);
         line-height: 1.16;
         text-overflow: ellipsis;
@@ -674,9 +674,9 @@
         gap: 6px;
         min-width: 0;
         padding: 6px 7px 7px;
-        border: 1px solid rgba(105, 230, 214, 0.14);
+        border: 1px solid rgba(230, 188, 105, 0.14);
         border-radius: 12px;
-        background: rgba(3, 23, 29, 0.36);
+        background: rgba(23, 18, 9, 0.36);
       }
 
       .crt-canvas-task-dock-head {
@@ -689,7 +689,7 @@
 
       .crt-canvas-task-counts {
         overflow: hidden;
-        color: rgba(179, 240, 225, 0.68);
+        color: rgba(235, 218, 184, 0.68);
         font-size: 8px;
         line-height: 1;
         text-overflow: ellipsis;
@@ -709,7 +709,7 @@
       .crt-canvas-task-focus span {
         max-width: min(190px, 34vw);
         overflow: hidden;
-        color: rgba(179, 240, 225, 0.62);
+        color: rgba(235, 218, 184, 0.62);
         font-size: 7px;
         line-height: 1.15;
         text-overflow: ellipsis;
@@ -723,18 +723,18 @@
       .crt-canvas-task-focus button {
         min-height: 19px;
         padding: 0 7px;
-        border-color: rgba(112, 225, 211, 0.14);
+        border-color: rgba(225, 187, 112, 0.14);
         background: transparent;
-        color: rgba(164, 220, 210, 0.48);
+        color: rgba(220, 201, 164, 0.48);
         font-size: 7px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
       }
 
       .crt-canvas-task-focus button.active {
-        border-color: rgba(113, 255, 222, 0.42);
-        background: rgba(21, 74, 70, 0.48);
-        color: rgba(221, 255, 246, 0.92);
+        border-color: rgba(223, 197, 145, 0.42);
+        background: rgba(69, 55, 26, 0.48);
+        color: rgba(247, 241, 229, 0.92);
       }
 
       .crt-canvas-task-action-error {
@@ -766,18 +766,18 @@
         flex: 0 0 auto;
         min-height: 19px;
         padding: 0 5px;
-        border-color: rgba(112, 225, 211, 0.12);
-        background: rgba(3, 23, 29, 0.26);
-        color: rgba(164, 220, 210, 0.48);
+        border-color: rgba(225, 187, 112, 0.12);
+        background: rgba(23, 18, 9, 0.26);
+        color: rgba(220, 201, 164, 0.48);
         font-size: 7px;
         letter-spacing: 0.02em;
         text-transform: uppercase;
       }
 
       .crt-canvas-task-filters button.active {
-        border-color: rgba(113, 255, 222, 0.38);
-        background: rgba(21, 74, 70, 0.4);
-        color: rgba(221, 255, 246, 0.88);
+        border-color: rgba(223, 197, 145, 0.38);
+        background: rgba(69, 55, 26, 0.4);
+        color: rgba(247, 241, 229, 0.88);
       }
 
       .crt-canvas-task-rail {
@@ -808,7 +808,7 @@
       }
 
       .crt-canvas-project-item > b {
-        color: rgba(179, 240, 225, 0.68);
+        color: rgba(235, 218, 184, 0.68);
         font-size: 7px;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -842,17 +842,17 @@
         padding: 0 !important;
         display: grid;
         place-items: center;
-        border-color: rgba(112, 225, 211, 0.2) !important;
+        border-color: rgba(225, 187, 112, 0.2) !important;
         border-radius: 999px !important;
-        background: rgba(3, 23, 29, 0.72) !important;
+        background: rgba(23, 18, 9, 0.72) !important;
       }
 
       .crt-canvas-task-disposition-toggle i {
         width: 3px;
         height: 3px;
         border-radius: 999px;
-        background: rgba(207, 255, 241, 0.84);
-        box-shadow: 0 0 5px rgba(113, 255, 222, 0.42);
+        background: rgba(244, 235, 218, 0.84);
+        box-shadow: 0 0 5px rgba(223, 197, 145, 0.42);
       }
 
       .crt-canvas-task-disposition-menu {
@@ -865,9 +865,9 @@
         display: grid;
         gap: 2px;
         padding: 3px;
-        border: 1px solid rgba(112, 225, 211, 0.3);
+        border: 1px solid rgba(225, 187, 112, 0.3);
         border-radius: 7px;
-        background: rgba(3, 20, 27, 0.97);
+        background: rgba(22, 17, 8, 0.97);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
       }
 
@@ -880,7 +880,7 @@
         padding: 3px 8px;
         border-color: transparent;
         background: transparent;
-        color: rgba(221, 255, 246, 0.9);
+        color: rgba(247, 241, 229, 0.9);
         font-size: 8px;
         text-align: left;
         white-space: nowrap;
@@ -888,14 +888,14 @@
 
       .crt-canvas-task-disposition-menu button:hover,
       .crt-canvas-task-disposition-menu button:focus-visible {
-        border-color: rgba(113, 255, 222, 0.32);
-        background: rgba(21, 74, 70, 0.58);
+        border-color: rgba(223, 197, 145, 0.32);
+        background: rgba(69, 55, 26, 0.58);
       }
 
       .crt-canvas-task-item.active {
-        border-color: rgba(113, 255, 222, 0.52);
-        background: rgba(20, 70, 68, 0.56);
-        box-shadow: inset 0 0 16px rgba(76, 235, 205, 0.07);
+        border-color: rgba(223, 197, 145, 0.52);
+        background: rgba(65, 52, 25, 0.56);
+        box-shadow: inset 0 0 16px rgba(227, 179, 84, 0.07);
       }
 
       .crt-canvas-task-item.action-ok,
@@ -915,17 +915,17 @@
       }
 
       .crt-canvas-task-control button.is-secondary {
-        border-color: rgba(112, 225, 211, 0.16);
+        border-color: rgba(225, 187, 112, 0.16);
         background: transparent;
-        color: rgba(184, 236, 224, 0.66);
+        color: rgba(235, 218, 185, 0.66);
       }
 
       .crt-canvas-task-control button {
         min-height: 20px;
         padding: 0 8px;
-        border-color: rgba(113, 255, 222, 0.38);
-        background: rgba(21, 74, 70, 0.42);
-        color: rgba(221, 255, 246, 0.9);
+        border-color: rgba(223, 197, 145, 0.38);
+        background: rgba(69, 55, 26, 0.42);
+        color: rgba(247, 241, 229, 0.9);
         font-size: 8px;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -944,14 +944,14 @@
         width: 6px;
         height: 6px;
         border-radius: 999px;
-        background: rgba(153, 207, 198, 0.42);
-        box-shadow: 0 0 7px rgba(127, 237, 215, 0.12);
+        background: rgba(221, 194, 139, 0.42);
+        box-shadow: 0 0 7px rgba(235, 200, 129, 0.12);
       }
 
       .crt-canvas-task-item.is-running .crt-canvas-task-dot,
       .crt-canvas-task-strip.is-running .crt-canvas-task-dot {
-        background: rgba(109, 255, 218, 0.92);
-        box-shadow: 0 0 8px rgba(82, 255, 211, 0.46);
+        background: rgba(235, 200, 129, 0.92);
+        box-shadow: 0 0 8px rgba(231, 189, 106, 0.46);
       }
 
       .crt-canvas-task-item.needs-attention .crt-canvas-task-dot,
@@ -1008,8 +1008,8 @@
         max-width: 92px;
         padding: 3px 8px;
         border-radius: 7px;
-        border-color: rgba(112, 225, 211, 0.18);
-        background: rgba(3, 23, 29, 0.22);
+        border-color: rgba(225, 187, 112, 0.18);
+        background: rgba(23, 18, 9, 0.22);
         font-size: 8px;
         white-space: normal;
         line-height: 1.5;
@@ -1029,9 +1029,9 @@
         min-width: 0;
         min-height: 20px;
         padding: 2px 7px !important;
-        border-color: rgba(112, 225, 211, 0.1) !important;
+        border-color: rgba(225, 187, 112, 0.1) !important;
         border-radius: 7px !important;
-        background: rgba(3, 23, 29, 0.22);
+        background: rgba(23, 18, 9, 0.22);
         text-align: left;
       }
 
@@ -1043,7 +1043,7 @@
         flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
-        color: rgba(207, 255, 241, 0.86);
+        color: rgba(244, 235, 218, 0.86);
         font-size: 8px;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1052,7 +1052,7 @@
       .crt-canvas-task-strip em {
         flex: 0 0 auto;
         overflow: hidden;
-        color: rgba(157, 234, 219, 0.5);
+        color: rgba(228, 206, 163, 0.5);
         font-size: 7px;
         font-style: normal;
         text-transform: uppercase;
@@ -1065,9 +1065,9 @@
         min-width: 15px;
         min-height: 19px;
         padding: 0 !important;
-        border-color: rgba(112, 225, 211, 0.14);
+        border-color: rgba(225, 187, 112, 0.14);
         background: transparent;
-        color: rgba(184, 236, 224, 0.6);
+        color: rgba(235, 218, 185, 0.6);
         font-size: 8px;
         line-height: 1;
       }
@@ -1086,7 +1086,7 @@
       }
 
       .crt-canvas-task-copy small {
-        color: rgba(157, 234, 219, 0.52);
+        color: rgba(228, 206, 163, 0.52);
         font-size: 7px;
         font-style: normal;
         line-height: 1;
@@ -1095,13 +1095,13 @@
 
       .crt-canvas-task-copy strong {
         margin: 3px 0;
-        color: rgba(211, 255, 244, 0.88);
+        color: rgba(245, 237, 221, 0.88);
         font-size: 9px;
         line-height: 1.08;
       }
 
       .crt-canvas-task-copy em {
-        color: rgba(157, 218, 207, 0.46);
+        color: rgba(218, 198, 157, 0.46);
         font-size: 7px;
         font-style: normal;
         line-height: 1;
@@ -1121,7 +1121,7 @@
       .crt-canvas-permission span {
         display: block;
         margin-bottom: 4px;
-        color: rgba(157, 234, 219, 0.72);
+        color: rgba(228, 206, 163, 0.72);
         font-size: 9px;
         line-height: 1;
         text-transform: uppercase;
@@ -1130,10 +1130,10 @@
       .crt-canvas-surface-card button {
         min-height: 27px;
         padding: 0 9px;
-        border: 1px solid rgba(110, 231, 215, 0.3);
+        border: 1px solid rgba(231, 191, 110, 0.3);
         border-radius: 999px;
-        background: rgba(9, 38, 44, 0.64);
-        color: rgba(202, 255, 242, 0.86);
+        background: rgba(38, 30, 15, 0.64);
+        color: rgba(243, 233, 214, 0.86);
         font: inherit;
         font-size: 10px;
         cursor: pointer;
@@ -1169,33 +1169,33 @@
         width: 24px;
         min-height: 24px;
         padding: 0;
-        border-color: rgba(127, 245, 224, 0.24);
-        background: rgba(4, 24, 29, 0.68);
+        border-color: rgba(224, 199, 148, 0.24);
+        background: rgba(24, 19, 9, 0.68);
         font-size: 9px;
         cursor: pointer;
       }
 
       .crt-canvas-actions button:hover:not(:disabled) {
-        border-color: rgba(145, 223, 204, 0.7);
-        background: rgba(10, 42, 50, 0.85);
-        color: #c5fff0;
+        border-color: rgba(223, 197, 145, 0.7);
+        background: rgba(44, 35, 16, 0.85);
+        color: #F2E7D2;
       }
 
       .crt-canvas-actions [data-action="companion"][aria-pressed="true"] {
-        color: #c5fff0;
-        background: rgba(80, 185, 156, 0.25);
-        border-color: rgba(145, 223, 204, 0.8);
+        color: #F2E7D2;
+        background: rgba(200, 155, 65, 0.25);
+        border-color: rgba(223, 197, 145, 0.8);
       }
 
       .crt-canvas-pane {
         flex: 1 1 auto;
         min-height: 0;
         overflow: hidden;
-        border: 1px solid rgba(105, 230, 214, 0.18);
+        border: 1px solid rgba(230, 188, 105, 0.18);
         border-radius: 13px;
         background:
-          linear-gradient(180deg, rgba(8, 33, 39, 0.58), rgba(2, 18, 25, 0.42)),
-          repeating-linear-gradient(0deg, rgba(150, 255, 232, 0.035) 0 1px, transparent 1px 6px);
+          linear-gradient(180deg, rgba(34, 27, 13, 0.58), rgba(20, 16, 7, 0.42)),
+          repeating-linear-gradient(0deg, rgba(231, 212, 174, 0.035) 0 1px, transparent 1px 6px);
       }
 
       .crt-canvas-pane.workflow,
@@ -1219,23 +1219,23 @@
       .crt-canvas-mode-tabs button {
         min-height: 23px;
         padding: 0 10px;
-        border-color: rgba(112, 225, 211, 0.18);
-        background: rgba(3, 23, 29, 0.42);
-        color: rgba(164, 220, 210, 0.62);
+        border-color: rgba(225, 187, 112, 0.18);
+        background: rgba(23, 18, 9, 0.42);
+        color: rgba(220, 201, 164, 0.62);
         font-size: 8px;
         letter-spacing: 0.09em;
         text-transform: uppercase;
       }
 
       .crt-canvas-mode-tabs button.active {
-        border-color: rgba(113, 255, 222, 0.5);
-        background: rgba(21, 74, 70, 0.6);
-        color: rgba(221, 255, 246, 0.96);
+        border-color: rgba(223, 197, 145, 0.5);
+        background: rgba(69, 55, 26, 0.6);
+        color: rgba(247, 241, 229, 0.96);
       }
 
       .crt-canvas-pane p {
         margin: 0 0 9px;
-        color: rgba(178, 229, 218, 0.76);
+        color: rgba(229, 212, 178, 0.76);
         font-size: 11px;
         line-height: 1.42;
       }
@@ -1244,7 +1244,7 @@
         height: 4px;
         overflow: hidden;
         border-radius: 999px;
-        background: rgba(125, 225, 213, 0.13);
+        background: rgba(225, 192, 125, 0.13);
         margin-bottom: 9px;
       }
 
@@ -1252,7 +1252,7 @@
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, rgba(88, 255, 220, 0.26), rgba(184, 255, 236, 0.94));
+        background: linear-gradient(90deg, rgba(232, 192, 111, 0.26), rgba(239, 226, 200, 0.94));
       }
 
       .crt-canvas-pane.browser {
@@ -1266,11 +1266,11 @@
         min-height: 112px;
         max-height: 210px;
         overflow: hidden;
-        border: 1px solid rgba(119, 245, 223, 0.18);
+        border: 1px solid rgba(235, 200, 129, 0.18);
         border-radius: 11px;
         background:
-          radial-gradient(circle at 28% 22%, rgba(103, 244, 221, 0.18), transparent 34%),
-          linear-gradient(135deg, rgba(6, 28, 35, 0.94), rgba(12, 18, 32, 0.92));
+          radial-gradient(circle at 28% 22%, rgba(232, 193, 115, 0.18), transparent 34%),
+          linear-gradient(135deg, rgba(30, 24, 11, 0.94), rgba(12, 18, 32, 0.92));
       }
 
       .crt-canvas-browser-shot img {
@@ -1287,7 +1287,7 @@
         height: 100%;
         min-height: 112px;
         place-items: center;
-        color: rgba(184, 255, 238, 0.58);
+        color: rgba(239, 226, 200, 0.58);
         font-size: 10px;
         text-transform: uppercase;
       }
@@ -1318,10 +1318,10 @@
         align-items: center;
         height: 22px;
         padding: 0 8px;
-        border: 1px solid rgba(119, 245, 223, 0.17);
+        border: 1px solid rgba(235, 200, 129, 0.17);
         border-radius: 999px;
-        color: rgba(178, 229, 218, 0.56);
-        background: rgba(4, 22, 28, 0.34);
+        color: rgba(229, 212, 178, 0.56);
+        background: rgba(23, 18, 9, 0.34);
         font-size: 9px;
       }
 
@@ -1347,7 +1347,7 @@
       .crt-canvas-signal span,
       .crt-canvas-signal small {
         display: block;
-        color: rgba(126, 227, 212, 0.7);
+        color: rgba(227, 193, 126, 0.7);
         font-size: 9px;
         text-transform: uppercase;
       }
@@ -1356,7 +1356,7 @@
         display: -webkit-box;
         margin: 3px 0 0;
         overflow: hidden;
-        color: rgba(214, 255, 244, 0.9);
+        color: rgba(246, 238, 223, 0.9);
         font-size: 11px;
         line-height: 1.32;
         -webkit-box-orient: vertical;
@@ -1400,15 +1400,15 @@
         min-height: 28px;
         border-radius: 999px;
         background:
-          linear-gradient(180deg, rgba(189, 255, 239, 0.08), rgba(88, 245, 219, 0.18));
-        box-shadow: 0 0 7px rgba(88, 245, 219, 0.08);
+          linear-gradient(180deg, rgba(240, 228, 204, 0.08), rgba(230, 188, 103, 0.18));
+        box-shadow: 0 0 7px rgba(230, 188, 103, 0.08);
       }
 
       .crt-canvas-pane.workflow:hover::-webkit-scrollbar-thumb,
       .crt-canvas-pane.workflow:focus-within::-webkit-scrollbar-thumb {
         background:
-          linear-gradient(180deg, rgba(219, 255, 247, 0.26), rgba(88, 245, 219, 0.38));
-        box-shadow: 0 0 10px rgba(88, 245, 219, 0.18);
+          linear-gradient(180deg, rgba(247, 240, 227, 0.26), rgba(230, 188, 103, 0.38));
+        box-shadow: 0 0 10px rgba(230, 188, 103, 0.18);
       }
 
       .crt-canvas-pane.workflow::-webkit-scrollbar-corner,
@@ -1426,7 +1426,7 @@
         max-height: 100%;
         overflow: hidden;
         flex-direction: column;
-        color: rgba(212, 255, 244, 0.88);
+        color: rgba(245, 237, 222, 0.88);
         font-size: 11px;
         line-height: 1.45;
       }
@@ -1458,8 +1458,8 @@
         min-height: 28px;
         border-radius: 999px;
         background:
-          linear-gradient(180deg, rgba(189, 255, 239, 0.08), rgba(88, 245, 219, 0.18));
-        box-shadow: 0 0 7px rgba(88, 245, 219, 0.08);
+          linear-gradient(180deg, rgba(240, 228, 204, 0.08), rgba(230, 188, 103, 0.18));
+        box-shadow: 0 0 7px rgba(230, 188, 103, 0.08);
       }
 
       .crt-canvas-pane.markdown:hover .crt-canvas-markdown-body::-webkit-scrollbar-thumb,
@@ -1467,8 +1467,8 @@
       .crt-canvas-source-tail-list:hover::-webkit-scrollbar-thumb,
       .crt-canvas-source-tail-list:focus-within::-webkit-scrollbar-thumb {
         background:
-          linear-gradient(180deg, rgba(219, 255, 247, 0.26), rgba(88, 245, 219, 0.38));
-        box-shadow: 0 0 10px rgba(88, 245, 219, 0.18);
+          linear-gradient(180deg, rgba(247, 240, 227, 0.26), rgba(230, 188, 103, 0.38));
+        box-shadow: 0 0 10px rgba(230, 188, 103, 0.18);
       }
 
       .crt-canvas-markdown-body::-webkit-scrollbar-corner,
@@ -1486,7 +1486,7 @@
       .crt-canvas-pane.markdown h3,
       .crt-canvas-pane.markdown h4 {
         margin: 9px 0 5px;
-        color: rgba(225, 255, 248, 0.98);
+        color: rgba(248, 243, 232, 0.98);
         font-weight: 680;
         line-height: 1.25;
         overflow-wrap: anywhere;
@@ -1510,13 +1510,13 @@
       }
 
       .crt-canvas-pane.markdown h4 {
-        color: rgba(197, 246, 235, 0.9);
+        color: rgba(240, 228, 203, 0.9);
         font-size: 10.7px;
       }
 
       .crt-canvas-pane.markdown p,
       .crt-canvas-pane.markdown li {
-        color: rgba(204, 248, 238, 0.82);
+        color: rgba(242, 231, 210, 0.82);
         font-size: 10.2px;
         line-height: 1.48;
         overflow-wrap: anywhere;
@@ -1528,7 +1528,7 @@
       }
 
       .crt-canvas-pane.markdown strong {
-        color: rgba(225, 255, 248, 0.98);
+        color: rgba(248, 243, 232, 0.98);
         font-weight: 660;
       }
 
@@ -1537,15 +1537,15 @@
         margin: 2px 0 8px;
         padding: 2px 5px;
         border-radius: 6px;
-        background: rgba(2, 16, 22, 0.54);
-        color: rgba(172, 255, 232, 0.94);
+        background: rgba(17, 14, 7, 0.54);
+        color: rgba(236, 221, 191, 0.94);
       }
 
       .crt-canvas-pane.markdown hr {
         height: 1px;
         margin: 10px 0;
         border: 0;
-        background: linear-gradient(90deg, transparent, rgba(118, 244, 222, 0.24), transparent);
+        background: linear-gradient(90deg, transparent, rgba(234, 199, 128, 0.24), transparent);
       }
 
       .crt-canvas-md-table-wrap {
@@ -1553,9 +1553,9 @@
         margin: 8px 0 10px;
         overflow-x: auto;
         overscroll-behavior: contain;
-        border: 1px solid rgba(105, 230, 214, 0.16);
+        border: 1px solid rgba(230, 188, 105, 0.16);
         border-radius: 10px;
-        background: rgba(2, 16, 22, 0.34);
+        background: rgba(17, 14, 7, 0.34);
       }
 
       .crt-canvas-md-table-wrap::-webkit-scrollbar {
@@ -1571,7 +1571,7 @@
       .crt-canvas-md-table-wrap::-webkit-scrollbar-thumb {
         border-radius: 999px;
         background:
-          linear-gradient(90deg, rgba(189, 255, 239, 0.08), rgba(88, 245, 219, 0.18));
+          linear-gradient(90deg, rgba(240, 228, 204, 0.08), rgba(230, 188, 103, 0.18));
       }
 
       .crt-canvas-md-table-wrap table {
@@ -1579,7 +1579,7 @@
         min-width: 360px;
         border-collapse: collapse;
         table-layout: fixed;
-        color: rgba(204, 248, 238, 0.82);
+        color: rgba(242, 231, 210, 0.82);
         font-size: 9.6px;
         line-height: 1.38;
       }
@@ -1587,8 +1587,8 @@
       .crt-canvas-md-table-wrap th,
       .crt-canvas-md-table-wrap td {
         padding: 5px 6px;
-        border-right: 1px solid rgba(105, 230, 214, 0.12);
-        border-bottom: 1px solid rgba(105, 230, 214, 0.1);
+        border-right: 1px solid rgba(230, 188, 105, 0.12);
+        border-bottom: 1px solid rgba(230, 188, 105, 0.1);
         text-align: left;
         vertical-align: top;
         white-space: normal;
@@ -1597,8 +1597,8 @@
       }
 
       .crt-canvas-md-table-wrap th {
-        color: rgba(225, 255, 248, 0.96);
-        background: rgba(36, 118, 112, 0.12);
+        color: rgba(248, 243, 232, 0.96);
+        background: rgba(119, 91, 35, 0.12);
       }
 
       .crt-canvas-md-table-wrap tr:last-child td {
@@ -1617,14 +1617,14 @@
         max-height: 104px;
         margin-top: 7px;
         padding-top: 8px;
-        border-top: 1px solid rgba(105, 230, 214, 0.13);
+        border-top: 1px solid rgba(230, 188, 105, 0.13);
         background:
-          linear-gradient(180deg, rgba(4, 22, 28, 0.12), rgba(4, 22, 28, 0.74)),
-          repeating-linear-gradient(0deg, rgba(148, 255, 230, 0.025) 0 1px, transparent 1px 5px);
+          linear-gradient(180deg, rgba(23, 18, 9, 0.12), rgba(23, 18, 9, 0.74)),
+          repeating-linear-gradient(0deg, rgba(231, 211, 172, 0.025) 0 1px, transparent 1px 5px);
       }
 
       .crt-canvas-source-tail > span:first-child {
-        color: rgba(157, 234, 219, 0.58);
+        color: rgba(228, 206, 163, 0.58);
         font-size: 8px;
         line-height: 1;
         text-transform: uppercase;
@@ -1650,7 +1650,7 @@
         max-width: 100%;
         margin: 2px 2px 3px 0;
         vertical-align: middle;
-        filter: drop-shadow(0 0 7px rgba(86, 250, 221, 0.08));
+        filter: drop-shadow(0 0 7px rgba(231, 189, 105, 0.08));
       }
 
       .crt-canvas-file-ref,
@@ -1667,9 +1667,9 @@
       .crt-canvas-provider-ref button {
         appearance: none;
         min-height: 22px;
-        border: 1px solid rgba(109, 239, 217, 0.2);
-        background: rgba(3, 22, 28, 0.64);
-        color: rgba(214, 255, 246, 0.92);
+        border: 1px solid rgba(232, 193, 116, 0.2);
+        background: rgba(22, 18, 9, 0.64);
+        color: rgba(246, 238, 223, 0.92);
         font: inherit;
         font-size: 10px;
         line-height: 1;
@@ -1704,7 +1704,7 @@
         margin-left: -1px;
         padding: 0;
         border-radius: 0 7px 7px 0;
-        color: rgba(160, 246, 226, 0.72);
+        color: rgba(232, 213, 174, 0.72);
       }
 
       .crt-canvas-file-ref button:hover,
@@ -1717,9 +1717,9 @@
       .crt-canvas-web-ref.action-ok .crt-canvas-web-main,
       .crt-canvas-provider-ref button:hover,
       .crt-canvas-provider-ref.action-ok .crt-canvas-provider-main {
-        border-color: rgba(168, 255, 238, 0.44);
-        background: rgba(9, 47, 52, 0.74);
-        color: rgba(232, 255, 249, 0.98);
+        border-color: rgba(235, 219, 188, 0.44);
+        background: rgba(44, 35, 17, 0.74);
+        color: rgba(250, 246, 237, 0.98);
       }
 
       .crt-canvas-file-ref.action-error .crt-canvas-file-main,
@@ -1738,12 +1738,12 @@
         min-width: 104px;
         margin-top: 4px;
         padding: 5px;
-        border: 1px solid rgba(104, 239, 219, 0.2);
+        border: 1px solid rgba(232, 192, 111, 0.2);
         border-radius: 9px;
         background:
-          linear-gradient(180deg, rgba(6, 32, 38, 0.96), rgba(2, 16, 22, 0.96)),
-          repeating-linear-gradient(0deg, rgba(150, 255, 232, 0.035) 0 1px, transparent 1px 6px);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34), 0 0 18px rgba(87, 248, 221, 0.1);
+          linear-gradient(180deg, rgba(32, 25, 12, 0.96), rgba(17, 14, 7, 0.96)),
+          repeating-linear-gradient(0deg, rgba(231, 212, 174, 0.035) 0 1px, transparent 1px 6px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34), 0 0 18px rgba(231, 188, 104, 0.1);
       }
 
       .crt-canvas-web-menu {
@@ -1772,9 +1772,9 @@
         gap: 6px;
         margin: 5px 0 9px;
         padding: 8px;
-        border: 1px solid rgba(104, 239, 219, 0.16);
+        border: 1px solid rgba(232, 192, 111, 0.16);
         border-radius: 10px;
-        background: rgba(2, 15, 22, 0.42);
+        background: rgba(17, 14, 7, 0.42);
       }
 
       .crt-canvas-command-block pre,
@@ -1782,7 +1782,7 @@
         max-height: 118px;
         margin: 0;
         overflow: auto;
-        color: rgba(174, 225, 216, 0.72);
+        color: rgba(225, 208, 174, 0.72);
         font: inherit;
         font-size: 10px;
         line-height: 1.44;
@@ -1887,22 +1887,22 @@
       .crt-canvas-metric {
         min-height: 68px;
         padding: 10px;
-        border: 1px solid rgba(116, 237, 218, 0.2);
+        border: 1px solid rgba(233, 195, 120, 0.2);
         border-radius: 12px;
-        background: rgba(3, 24, 30, 0.54);
+        background: rgba(24, 19, 9, 0.54);
       }
 
       .crt-canvas-metric strong {
         display: block;
         margin-bottom: 6px;
-        color: rgba(219, 255, 246, 0.95);
+        color: rgba(247, 240, 227, 0.95);
         font-size: 18px;
       }
 
       .crt-canvas-metric span,
       .crt-canvas-row span,
       .crt-canvas-code-head span {
-        color: rgba(168, 231, 219, 0.68);
+        color: rgba(230, 210, 169, 0.68);
         font-size: 9px;
         text-transform: uppercase;
       }
@@ -1919,14 +1919,14 @@
         align-items: center;
         min-height: 34px;
         padding: 8px 9px;
-        border: 1px solid rgba(116, 237, 218, 0.14);
+        border: 1px solid rgba(233, 195, 120, 0.14);
         border-radius: 10px;
-        background: rgba(2, 18, 24, 0.46);
+        background: rgba(19, 15, 7, 0.46);
       }
 
       .crt-canvas-row strong {
         overflow: hidden;
-        color: rgba(213, 255, 244, 0.9);
+        color: rgba(246, 238, 222, 0.9);
         font-size: 11px;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1951,7 +1951,7 @@
         gap: 6px;
         align-items: baseline;
         min-height: 20px;
-        color: rgba(177, 215, 207, 0.62);
+        color: rgba(215, 202, 177, 0.62);
       }
 
       .crt-canvas-code-line.add {
@@ -1986,21 +1986,21 @@
         flex-direction: column;
         gap: 5px;
         padding-right: 5px;
-        border-right: 1px solid rgba(105, 230, 214, 0.12);
+        border-right: 1px solid rgba(230, 188, 105, 0.12);
       }
 
       .crt-canvas-diff-summary {
         display: grid;
         gap: 3px;
         padding: 5px 6px 7px;
-        color: rgba(169, 226, 215, 0.7);
+        color: rgba(226, 207, 169, 0.7);
         font-size: 8px;
         line-height: 1.3;
         text-transform: uppercase;
       }
 
       .crt-canvas-diff-summary strong {
-        color: rgba(214, 255, 244, 0.94);
+        color: rgba(246, 238, 223, 0.94);
         font-size: 10px;
       }
 
@@ -2017,8 +2017,8 @@
       }
 
       .crt-canvas-diff-file.active {
-        border-color: rgba(111, 255, 222, 0.52);
-        background: rgba(24, 76, 72, 0.62);
+        border-color: rgba(235, 200, 131, 0.52);
+        background: rgba(72, 57, 28, 0.62);
       }
 
       .crt-canvas-diff-file span {
@@ -2028,7 +2028,7 @@
       }
 
       .crt-canvas-diff-file small {
-        color: rgba(168, 235, 218, 0.68);
+        color: rgba(231, 211, 172, 0.68);
         font-size: 7px;
         white-space: nowrap;
       }
@@ -2055,22 +2055,22 @@
         justify-content: space-between;
         gap: 8px;
         padding: 3px 5px 7px;
-        background: rgba(5, 25, 31, 0.96);
-        color: rgba(211, 255, 244, 0.92);
+        background: rgba(26, 21, 10, 0.96);
+        color: rgba(245, 237, 221, 0.92);
         font-size: 9px;
       }
 
       .crt-canvas-diff-hunk {
         margin-bottom: 7px;
         overflow: hidden;
-        border: 1px solid rgba(104, 220, 207, 0.12);
+        border: 1px solid rgba(220, 181, 104, 0.12);
         border-radius: 8px;
       }
 
       .crt-canvas-diff-hunk > header {
         padding: 5px 7px;
-        background: rgba(55, 103, 117, 0.22);
-        color: rgba(155, 221, 228, 0.76);
+        background: rgba(133, 102, 39, 0.22);
+        color: rgba(226, 203, 157, 0.76);
         font-size: 8px;
         white-space: pre-wrap;
       }
@@ -2080,15 +2080,15 @@
         grid-template-columns: 28px 28px 12px minmax(0, 1fr);
         min-height: 19px;
         align-items: stretch;
-        color: rgba(194, 225, 218, 0.74);
+        color: rgba(225, 215, 194, 0.74);
         font-size: 9px;
         line-height: 1.45;
       }
 
       .crt-canvas-diff-line > span {
         padding: 3px 4px;
-        border-right: 1px solid rgba(104, 220, 207, 0.08);
-        color: rgba(139, 185, 178, 0.48);
+        border-right: 1px solid rgba(220, 181, 104, 0.08);
+        color: rgba(213, 179, 111, 0.48);
         text-align: right;
         user-select: none;
       }
@@ -2135,7 +2135,7 @@
       .crt-canvas-diff-line.meta {
         grid-template-columns: 1fr;
         padding: 4px 7px;
-        color: rgba(151, 202, 194, 0.58);
+        color: rgba(220, 191, 133, 0.58);
         font-style: italic;
       }
 
@@ -2150,7 +2150,7 @@
 
       .crt-canvas-diff-empty strong {
         margin-bottom: 7px;
-        color: rgba(213, 255, 244, 0.95);
+        color: rgba(246, 238, 222, 0.95);
         font-size: 13px;
       }
 
@@ -2176,7 +2176,7 @@
           max-height: 92px;
           flex-direction: row;
           border-right: 0;
-          border-bottom: 1px solid rgba(105, 230, 214, 0.12);
+          border-bottom: 1px solid rgba(230, 188, 105, 0.12);
         }
 
         .crt-canvas-diff-file {
@@ -2200,19 +2200,19 @@
         flex-direction: column;
         justify-content: flex-end;
         background:
-          radial-gradient(circle at 28% 28%, rgba(170, 255, 231, 0.32), transparent 23%),
+          radial-gradient(circle at 28% 28%, rgba(236, 220, 189, 0.32), transparent 23%),
           radial-gradient(circle at 72% 34%, rgba(180, 135, 255, 0.24), transparent 26%),
-          linear-gradient(135deg, rgba(8, 38, 43, 0.96), rgba(22, 14, 38, 0.94));
-        box-shadow: inset 0 0 34px rgba(94, 255, 222, 0.08);
+          linear-gradient(135deg, rgba(37, 29, 14, 0.96), rgba(22, 14, 38, 0.94));
+        box-shadow: inset 0 0 34px rgba(232, 194, 117, 0.08);
       }
 
       .crt-canvas-image strong {
-        color: rgba(228, 255, 249, 0.98);
+        color: rgba(249, 244, 234, 0.98);
         font-size: 15px;
       }
 
       .crt-canvas-image span {
-        color: rgba(204, 247, 238, 0.68);
+        color: rgba(242, 231, 209, 0.68);
         font-size: 10px;
       }
 
@@ -2234,7 +2234,7 @@
         border: 1px solid rgba(192, 145, 255, 0.44);
         border-radius: 14px;
         background:
-          linear-gradient(135deg, rgba(34, 18, 52, 0.94), rgba(5, 24, 30, 0.9)),
+          linear-gradient(135deg, rgba(34, 18, 52, 0.94), rgba(25, 20, 10, 0.9)),
           repeating-linear-gradient(0deg, rgba(219, 190, 255, 0.065) 0 1px, transparent 1px 5px);
         box-shadow: 0 -10px 36px rgba(6, 0, 16, 0.34), 0 0 38px rgba(178, 113, 255, 0.16);
       }
@@ -2283,16 +2283,16 @@
         flex-direction: column;
         min-height: 0;
         padding: 14px;
-        border: 1px solid rgba(105, 239, 220, 0.5);
+        border: 1px solid rgba(232, 192, 112, 0.5);
         border-radius: 14px;
         background:
-          linear-gradient(145deg, rgba(5, 34, 39, 0.98), rgba(17, 15, 39, 0.97)),
-          repeating-linear-gradient(0deg, rgba(148, 255, 235, 0.055) 0 1px, transparent 1px 5px);
-        box-shadow: 0 16px 44px rgba(0, 8, 15, 0.52), 0 0 40px rgba(87, 232, 211, 0.16);
+          linear-gradient(145deg, rgba(32, 25, 12, 0.98), rgba(17, 15, 39, 0.97)),
+          repeating-linear-gradient(0deg, rgba(231, 211, 172, 0.055) 0 1px, transparent 1px 5px);
+        box-shadow: 0 16px 44px rgba(0, 8, 15, 0.52), 0 0 40px rgba(228, 182, 91, 0.16);
       }
 
       .crt-canvas-attention > span {
-        color: rgba(138, 245, 224, 0.74);
+        color: rgba(226, 203, 157, 0.74);
         font-size: 9px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -2300,13 +2300,13 @@
 
       .crt-canvas-attention h3 {
         margin: 7px 0 5px;
-        color: rgba(225, 255, 248, 0.96);
+        color: rgba(248, 243, 232, 0.96);
         font-size: 14px;
       }
 
       .crt-canvas-attention > p {
         margin: 0 0 11px;
-        color: rgba(196, 235, 227, 0.72);
+        color: rgba(235, 222, 196, 0.72);
         font-size: 10px;
         line-height: 1.45;
       }
@@ -2332,21 +2332,21 @@
       .crt-canvas-attention-option span {
         grid-row: 1 / span 2;
         align-self: center;
-        color: rgba(125, 237, 216, 0.6);
+        color: rgba(234, 199, 128, 0.6);
         font-size: 8px;
         text-transform: uppercase;
       }
 
       .crt-canvas-attention-option strong {
         overflow: hidden;
-        color: rgba(224, 255, 248, 0.94);
+        color: rgba(248, 242, 231, 0.94);
         font-size: 11px;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .crt-canvas-attention-option small {
-        color: rgba(183, 225, 216, 0.58);
+        color: rgba(225, 211, 183, 0.58);
         font-size: 9px;
         line-height: 1.3;
       }
@@ -2373,13 +2373,13 @@
         min-height: 24px;
         border: 0;
         border-radius: 999px;
-        background: rgba(122, 238, 218, 0.09);
+        background: rgba(234, 198, 126, 0.09);
         box-shadow: none;
       }
 
       .crt-canvas-surface *:not(.crt-canvas-task-filters):hover::-webkit-scrollbar-thumb,
       .crt-canvas-surface *:not(.crt-canvas-task-filters):focus-within::-webkit-scrollbar-thumb {
-        background: rgba(151, 247, 227, 0.24);
+        background: rgba(230, 209, 168, 0.24);
       }
 
       .crt-canvas-surface *:not(.crt-canvas-task-filters)::-webkit-scrollbar-corner,
@@ -3921,8 +3921,8 @@
       }
       const doc = [
         "<!doctype html><html><head><style>",
-        "body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#d8fff2;background:linear-gradient(135deg,#061b20,#10172a 62%,#211533);}",
-        "main{padding:16px}h1{margin:0 0 8px;font-size:20px}p{margin:0 0 14px;color:rgba(216,255,242,.72);line-height:1.4}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cell{border:1px solid rgba(147,255,229,.28);border-radius:12px;padding:10px;background:rgba(4,28,34,.52)}strong{display:block;font-size:18px}span{font-size:10px;text-transform:uppercase;color:rgba(216,255,242,.62)}",
+        "body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#F6EFE1;background:linear-gradient(135deg,#1C160A,#10172a 62%,#211533);}",
+        "main{padding:16px}h1{margin:0 0 8px;font-size:20px}p{margin:0 0 14px;color:rgba(246, 239, 225,.72);line-height:1.4}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cell{border:1px solid rgba(231, 211, 171,.28);border-radius:12px;padding:10px;background:rgba(28, 22, 10,.52)}strong{display:block;font-size:18px}span{font-size:10px;text-transform:uppercase;color:rgba(246, 239, 225,.62)}",
         "</style></head><body><main><h1>Provider Runtime Snapshot</h1><p>Generated HTML can live inside the CRT canvas.</p><section class=\"grid\"><div class=\"cell\"><strong>04</strong><span>signals</span></div><div class=\"cell\"><strong>2</strong><span>files</span></div><div class=\"cell\"><strong>1</strong><span>permission</span></div></section></main></body></html>",
       ].join("");
       return "<div class=\"crt-canvas-pane html\"><iframe aria-label=\"HTML artifact preview\" sandbox=\"\" srcdoc=\"" + escapeAttr(doc) + "\"></iframe></div>";

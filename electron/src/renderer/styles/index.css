@@ -196,35 +196,36 @@
 /* Wallpaper Slice theme: the same teal-black material language as the desktop
    slice, softened for dense controls and long-form reading. */
 :root[data-theme='wallpaper-slice'] {
-  --bg: #061116;
-  --surface: #0A1D22;
-  --surface-alt: #0D252A;
-  --text: #D4F8EF;
-  --muted: #95C5BA;
-  --faint: #659389;
-  --border: rgba(105, 230, 214, 0.20);
-  --border-strong: rgba(113, 255, 222, 0.38);
-  --accent: #248C7E;
-  --accent-hover: #2FA996;
-  --hover: rgba(63, 181, 160, 0.11);
-  --pressed: rgba(63, 181, 160, 0.18);
-  --selection-bg: rgba(84, 255, 221, 0.22);
-  --scrollbar: rgba(111, 213, 195, 0.23);
-  --scrollbar-hover: rgba(130, 238, 217, 0.42);
-  --shadow-color: rgba(0, 8, 12, 0.48);
-  --card-border: rgba(105, 230, 214, 0.18);
-  --divider: rgba(105, 230, 214, 0.12);
-  --subtle-fill: rgba(80, 185, 156, 0.10);
-  --selected-fill: rgba(80, 185, 156, 0.16);
-  --focus-fill: rgba(84, 255, 221, 0.10);
+  /* Local patch (2026-12-01): caption-art palette (frame black, cream text, gold #D9A93A accents). */
+  --bg: #0B0907;
+  --surface: #14100B;
+  --surface-alt: #1C160F;
+  --text: #F2EEE6;
+  --muted: #BDB09A;
+  --faint: #857A68;
+  --border: rgba(217, 169, 58, 0.20);
+  --border-strong: rgba(217, 169, 58, 0.45);
+  --accent: #B8862B;
+  --accent-hover: #D9A93A;
+  --hover: rgba(189, 144, 55, 0.11);
+  --pressed: rgba(189, 144, 55, 0.18);
+  --selection-bg: rgba(231, 190, 108, 0.22);
+  --scrollbar: rgba(213, 179, 111, 0.23);
+  --scrollbar-hover: rgba(223, 197, 145, 0.42);
+  --shadow-color: rgba(9, 7, 3, 0.48);
+  --card-border: rgba(217, 169, 58, 0.18);
+  --divider: rgba(217, 169, 58, 0.12);
+  --subtle-fill: rgba(200, 155, 65, 0.10);
+  --selected-fill: rgba(200, 155, 65, 0.16);
+  --focus-fill: rgba(231, 190, 108, 0.10);
   --danger: #FF9AA8;
   --danger-bg: rgba(91, 22, 35, 0.38);
   --warning: #FFD69A;
   --warning-bg: rgba(94, 62, 18, 0.38);
   --success: #91F0C1;
   --success-bg: rgba(25, 87, 65, 0.42);
-  --neutral-pill: #AAD5CB;
-  --neutral-pill-bg: rgba(69, 111, 104, 0.34);
+  --neutral-pill: #D8CCB4;
+  --neutral-pill-bg: rgba(139, 106, 40, 0.34);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -540,8 +541,8 @@ b, strong { font-weight: var(--weight-strong); }
 html[data-theme='wallpaper-slice'] body,
 html[data-theme='wallpaper-slice'] #root {
   background:
-    radial-gradient(circle at 84% -12%, rgba(57, 214, 185, 0.10), transparent 33%),
-    linear-gradient(145deg, #061116 0%, #07181D 54%, #071319 100%);
+    radial-gradient(circle at 84% -12%, rgba(214, 162, 57, 0.10), transparent 33%),
+    linear-gradient(145deg, #141008 0%, #1A150A 54%, #171209 100%);
 }
 
 html[data-theme='wallpaper-slice'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
@@ -560,18 +561,18 @@ html[data-theme='wallpaper-slice'] option {
 html[data-theme='wallpaper-slice']:not([data-theme-extension]) .setting-card {
   border-color: var(--card-border) !important;
   background:
-    linear-gradient(135deg, rgba(11, 35, 40, 0.96), rgba(8, 26, 32, 0.92)),
-    repeating-linear-gradient(0deg, rgba(148, 255, 230, 0.022) 0 1px, transparent 1px 6px) !important;
-  box-shadow: 0 10px 28px rgba(0, 8, 12, 0.18), 0 0 24px rgba(50, 238, 207, 0.035) !important;
+    linear-gradient(135deg, rgba(37, 29, 14, 0.96), rgba(29, 23, 11, 0.92)),
+    repeating-linear-gradient(0deg, rgba(231, 211, 172, 0.022) 0 1px, transparent 1px 6px) !important;
+  box-shadow: 0 10px 28px rgba(9, 7, 3, 0.18), 0 0 24px rgba(224, 171, 64, 0.035) !important;
 }
 
 html[data-theme='wallpaper-slice']:not([data-theme-extension]) .capability-scene-item {
-  background: rgba(9, 31, 36, 0.72);
+  background: rgba(33, 26, 12, 0.72);
 }
 
 html[data-theme='wallpaper-slice']:not([data-theme-extension]) .capability-page-tabs > button[aria-selected='true'] {
-  background: rgba(15, 45, 50, 0.88);
-  box-shadow: 0 1px 12px rgba(50, 238, 207, 0.06);
+  background: rgba(47, 37, 18, 0.88);
+  box-shadow: 0 1px 12px rgba(224, 171, 64, 0.06);
 }
 
 /* Settings typography scale. Keep semantic levels identical across every subpage. */
@@ -693,12 +694,12 @@ html[data-theme='wallpaper-slice']:not([data-theme-extension]) .capability-page-
 }
 
 .settings-theme-option[data-preview-theme='wallpaper-slice'] {
-  --theme-preview-bg: #061116;
-  --theme-preview-rail: #091C21;
-  --theme-preview-surface: #0D292E;
-  --theme-preview-line: rgba(139, 233, 216, 0.34);
-  --theme-preview-border: rgba(105, 230, 214, 0.34);
-  --theme-preview-accent: #63E5CA;
+  --theme-preview-bg: #141008;
+  --theme-preview-rail: #1E180C;
+  --theme-preview-surface: #2B2210;
+  --theme-preview-line: rgba(224, 199, 148, 0.34);
+  --theme-preview-border: rgba(230, 188, 105, 0.34);
+  --theme-preview-accent: #E5BA63;
 }
 
 .settings-theme-preview-rail {
@@ -2691,3 +2692,29 @@ html[data-theme-extension] .settings-inline-action[data-tone='danger']:is(:hover
 @container settings-main (max-width: 560px) { .extension-catalog-facts { grid-template-columns: 1fr; } .extension-catalog-facts dd { margin-bottom: 8px; } }
 
 .extension-catalog .settings-card-title, .extension-catalog .settings-status-pill { min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+
+/* Local patch (2026-12-01): caption-art look for the dark theme — the subtitle
+   frame's black, square corners, gold top rules, frame texture on the composer.
+   Colours come from the tokens above (tools/local/caption_theme.py re-tints the rest). */
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) {
+  --radius-chip: 0px;
+  --radius-control: 0px;
+  --radius-container: 0px;
+}
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) body,
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) #root {
+  background: radial-gradient(circle at 84% -12%, rgba(217, 169, 58, 0.07), transparent 33%), #0B0907;
+}
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-frame { border-top: 2px solid #D9A93A; }
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-composer,
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-composer:hover,
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-composer:focus-within {
+  border: 0;
+  background: url('./caption_frame.png') center / 100% 100%, #0B0907;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-composer textarea { background: transparent; text-shadow: 0 1px 2px #000; }
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-send-button { border-radius: 0; color: #1B1408; }
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-round-button { border-radius: 0; }
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .setting-card { border-top: 2px solid rgba(217, 169, 58, 0.75) !important; }
+html[data-theme='wallpaper-slice']:not([data-theme-extension]) .chat-composer textarea::placeholder { color: #A89A85; }
